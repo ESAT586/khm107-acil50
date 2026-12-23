@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>KHM107 ACİL 50+ AL ÇIK</title>
+<style>
+:root{
+  --bg:#0b0f17;--card:#131a26;--card2:#192233;--border:#263248;
+  --text:#f1f5f9;--muted:#94a3b8;--accent:#38bdf8;--green:#22c55e;
+  --red:#ef4444;--amber:#f59e0b;--purple:#a855f7;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+body{
+  background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  line-height:1.5;padding-bottom:84px;font-size:15px;
+}
+header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(11,15,23,.95);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border);padding:10px 14px;
+}
+.top-row{display:flex;justify-content:space-between;align-items:center;gap:8px;}
+h1{font-size:17px;font-weight:800;letter-spacing:-.2px;color:#fff;}
+.badge{
+  font-size:11px;font-weight:700;padding:4px 8px;border-radius:999px;
+  background:rgba(245,158,11,.18);color:var(--amber);border:1px solid rgba(245,158,11,.35);
+  white-space:nowrap;
+}
+.sub{font-size:12px;color:var(--muted);margin-top:3px;}
+.tabs{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px;
+}
+.tab{
+  background:var(--card);border:1px solid var(--border);color:var(--muted);
+  padding:9px 6px;border-radius:10px;font-size:13px;font-weight:700;
+  text-align:center;cursor:pointer;transition:.15s;
+}
+.tab.active{background:var(--accent);color:#06121f;border-color:var(--accent);}
+main{max-width:720px;margin:0 auto;padding:12px 12px 24px;}
+.panel{display:none;}
+.panel.active{display:block;}
+.info-strip{
+  background:linear-gradient(135deg,rgba(34,197,94,.14),rgba(56,189,248,.1));
+  border:1px solid rgba(34,197,94,.35);border-radius:12px;
+  padding:11px 13px;margin-bottom:12px;font-size:13.5px;
+}
+.info-strip b{color:#4ade80;}
+.card{
+  background:var(--card);border:1px solid var(--border);border-radius:14px;
+  padding:14px;margin-bottom:12px;
+}
+.card-h{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--border);
+}
+.card-h h2{font-size:15.5px;font-weight:800;color:var(--accent);}
+.pill{
+  font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px;
+  background:var(--card2);color:var(--amber);
+}
+.list{list-style:none;display:flex;flex-direction:column;gap:8px;}
+.list li{
+  background:var(--card2);padding:9px 11px;border-radius:10px;
+  border-left:3px solid var(--accent);font-size:14px;
+}
+.list li.trap{border-left-color:var(--red);}
+.list li.gold{border-left-color:var(--amber);}
+.list li.ok{border-left-color:var(--green);}
+.k{color:#fff;font-weight:800;}
+.hi{color:#38bdf8;font-weight:800;}
+.warn{color:#f87171;font-weight:800;}
+.grn{color:#4ade80;font-weight:800;}
+.amb{color:#fbbf24;font-weight:800;}
+table.hak{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:6px;}
+table.hak th,table.hak td{
+  padding:8px 7px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top;
+}
+table.hak th{color:var(--muted);font-size:12px;text-transform:uppercase;}
+.num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:24px;height:24px;border-radius:7px;font-weight:800;font-size:13px;
+  background:rgba(56,189,248,.18);color:var(--accent);
+}
+.num.tr{background:rgba(245,158,11,.2);color:var(--amber);}
+.num.kb{background:rgba(239,68,68,.2);color:#f87171;}
+
+/* Flashcards */
+.fc-bar{
+  display:flex;justify-content:space-between;align-items:center;gap:8px;
+  margin-bottom:10px;flex-wrap:wrap;
+}
+.btn{
+  background:var(--card2);color:var(--text);border:1px solid var(--border);
+  padding:8px 12px;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;
+}
+.btn.pri{background:var(--accent);color:#06121f;border-color:var(--accent);}
+.btn.grn-btn{background:rgba(34,197,94,.2);color:#4ade80;border-color:rgba(34,197,94,.4);}
+.btn.red-btn{background:rgba(239,68,68,.18);color:#f87171;border-color:rgba(239,68,68,.4);}
+.fc-item{
+  background:var(--card);border:1px solid var(--border);border-radius:13px;
+  padding:13px;margin-bottom:10px;cursor:pointer;transition:.15s;
+}
+.fc-item.done{border-color:rgba(34,197,94,.45);opacity:.78;}
+.fc-q{font-weight:700;font-size:14.5px;color:#fff;}
+.fc-tag{
+  display:inline-block;font-size:11px;font-weight:700;color:var(--amber);
+  margin-right:6px;
+}
+.fc-ans{
+  display:none;margin-top:10px;padding:10px 12px;border-radius:10px;
+  background:rgba(34,197,94,.13);border:1px solid rgba(34,197,94,.35);
+  color:#dcfce7;font-weight:700;font-size:14.5px;
+}
+.fc-item.open .fc-ans{display:block;}
+.fc-hint{font-size:12px;color:var(--muted);margin-top:6px;}
+.fc-item.open .fc-hint{display:none;}
+.fc-actions{display:none;gap:8px;margin-top:8px;}
+.fc-item.open .fc-actions{display:flex;}
+
+/* Quick Quiz */
+.q-box{
+  background:var(--card);border:1px solid var(--border);border-radius:14px;
+  padding:14px;margin-bottom:12px;
+}
+.q-meta{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:6px;}
+.q-txt{font-size:15.5px;font-weight:700;color:#fff;margin-bottom:12px;}
+.opts{display:flex;flex-direction:column;gap:8px;}
+.opt{
+  text-align:left;background:var(--card2);border:1px solid var(--border);
+  color:var(--text);padding:12px 13px;border-radius:11px;font-size:14.5px;
+  font-weight:600;cursor:pointer;transition:.12s;
+}
+.opt.correct{background:rgba(34,197,94,.22);border-color:var(--green);color:#dcfce7;}
+.opt.wrong{background:rgba(239,68,68,.22);border-color:var(--red);color:#fee2e2;}
+.opt:disabled{cursor:default;}
+.exp{
+  display:none;margin-top:10px;padding:9px 11px;border-radius:9px;
+  background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.3);
+  font-size:13px;color:#e0f2fe;
+}
+.exp.show{display:block;}
+.score-bar{
+  background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:10px 13px;margin-bottom:12px;display:flex;justify-content:space-between;
+  align-items:center;font-size:13.5px;font-weight:700;flex-wrap:wrap;gap:8px;
+}
+.foot-link{
+  text-align:center;margin-top:18px;font-size:12.5px;color:var(--muted);
+}
+.foot-link a{color:var(--accent);text-decoration:none;font-weight:700;}
+</style>
+</head>
+<body>
+<header>
+  <div class="top-row">
+    <h1>⚡ KHM107 ACİL 50+ AL ÇIK</h1>
+    <span class="badge">13:00 · MYO 201/202</span>
+  </div>
+  <div class="sub">Sabiha Dilan Ünal · Sadece net çıkan 4 Kart + Hocanın 25 Kısa Sorusu</div>
+  <div class="tabs">
+    <button class="tab active" onclick="showTab('kartlar',this)">1. 4 Kart Özet</button>
+    <button class="tab" onclick="showTab('flash',this)">2. 25 Hoca Kartı</button>
+    <button class="tab" onclick="showTab('quiz',this)">3. Hızlı Test (25)</button>
+  </div>
+</header>
+
+<main>
+  <!-- TAB 1: 4 KART -->
+  <section id="kartlar" class="panel active">
+    <div class="info-strip">
+      <b>Hedef:</b> Vize 50 + Kısa 40 = <b>17p cepte</b>. Finalden <b>51 al = GEÇTİN</b>, <b>60 al = TERTEMİZ!</b><br>
+      Otobüste önce bu 4 kartı 2 kez oku → sonra <b>3. Hızlı Test</b>'i 1 tur çöz.
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h2>KART 1 · Hafta 9: Anlaşmalar</h2><span class="pill">Garanti 4-5 soru</span></div>
+      <ul class="list">
+        <li><span class="hi">Şikago (7 Aralık 1944):</span> Hava sahası + ortak kural + ICAO'yu kurar. ICAO yürürlük: <span class="k">4 Nisan 1947</span>.</li>
+        <li><span class="hi">İkili Anlaşmalar:</span> Şikago genel çerçeveydi, pazar erişimi (frekans, kapasite, hak, vergi) iki devlete kaldı. İlk ikili: <span class="k">Bermuda 1946 (ABD–İngiltere)</span>. Bermuda II <span class="k">2008 AB–ABD Açık Gökyüzü</span> ile bitti.</li>
+        <li class="trap"><span class="warn">TUZAK 1 — Madrid (1926):</span> <b>M</b>aalesef <span class="warn">YÜRÜRLÜĞE GİRMEDİ!</span> (Paris 1919 ilk kapsamlıydı, Havana 1928 Şikago ile kalktı.)</li>
+        <li class="trap"><span class="warn">TUZAK 2 — Montreal 1971 vs 1999:</span> <span class="k">1971 = Sabotaj</span> · <span class="grn">1999 = Sorumluluk / Bagaj tazminatı</span> (yürürlük 2003).</li>
+        <li class="trap"><span class="warn">TUZAK 3 — Lahey 1955 vs 1970:</span> <span class="k">1955 = Protokol</span> (Varşova'yı değiştirir) · <span class="warn">1970 = Uçak kaçırma (Hijack)</span>.</li>
+        <li><span class="hi">Güvenlik ailesi:</span> <span class="k">Tokyo 1963</span> (uçakta suç) → <span class="grn">Montreal Protokolü 2014</span> (<span class="k">kuraldışı yolcu / kavga</span> yargı yetkisi) · <span class="k">Pekin 2010</span> (siber/modernize).</li>
+        <li class="gold"><span class="amb">4 Altın Sayı:</span> Transit <span class="k">135</span> taraf vs Taşımacılık <span class="k">11</span> taraf (devletler geniş ticari hakkı çok taraflı vermedi) · Çin 2025 frekans <span class="k">21 → 49</span> · Manila 2026 <span class="k">14/hafta, kabotaj YOK</span> · Bagaj üst sınırı (28 Aralık 2024) <span class="k">1.519 SDR (≈2.000$)</span>.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h2>KART 2 · Hafta 10: SHGM, DHMİ & SHY</h2><span class="pill">Garanti 4-5 soru</span></div>
+      <ul class="list">
+        <li><span class="hi">3 Katman Merdiven:</span> <span class="k">Kanun</span> (çerçeve) → <span class="k">Yönetmelik / SHY</span> (ayrıntı) → <span class="k">Talimat</span> (uygulama). <span class="warn">Talimat en üst değildir!</span></li>
+        <li class="gold"><span class="amb">2920 Sayılı Türk Sivil Havacılık Kanunu:</span> <span class="k">14.10.1983</span>.</li>
+        <li class="ok"><span class="grn">SHGM = Sınav Kurulu:</span> <span class="k">Düzenler, denetler, lisans/sertifika verir</span>, Çin/Filipinler mutabakatını imzalar.</li>
+        <li class="ok"><span class="grn">DHMİ = Direksiyon:</span> <span class="k">Havalimanı + Kule / Hava trafik kontrolünü İŞLETİR</span> (<span class="k">1933</span>'ten beri). İkisi de <span class="k">Ulaştırma ve Altyapı Bakanlığı</span>'na bağlı.</li>
+        <li class="trap"><span class="warn">TUZAK:</span> ICAO Annex Türkiye'de <span class="warn">doğrudan kanun OLMAZ</span>, ulusal SHY yönetmeliğine çevrilir!</li>
+        <li><span class="hi">SHY Kodları:</span> <span class="k">SHY-1</span> Pilot · <span class="k">SHY-6A</span> Ticari havayolu · <span class="k">SHY-14A</span> Havalimanı · <span class="k">SHY-22</span> Yer hizmetleri · <span class="k">SHY-13</span> Kaza soruşturma · <span class="k">SHY-145-01</span> Bakım · <span class="k">SHY-SMS</span> Emniyet · <span class="k">SHY-Yolcu</span> Yolcu hakları.</li>
+        <li class="gold"><span class="amb">2 Güncel Yönetmelik (2026):</span><br>
+          • <span class="k">SHY-GÜVENLİK (22 Mayıs 2026):</span> <span class="hi">ICAO Annex 17</span> · <span class="k">İçişleri + Ulaştırma</span> birlikte yayımladı.<br>
+          • <span class="k">SHY-OLAY (18 Eylül 2026):</span> Bildirim <span class="grn">72 saat</span> (14g risk / 30g ön / 90g nihai) · Eski <span class="warn">SHY 65-02</span>'yi kaldırdı!
+        </li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h2>KART 3 · Hafta 11: 9 Trafik Hakkı</h2><span class="pill">Garanti 3-5 soru</span></div>
+      <div style="font-size:13px;color:var(--muted);margin-bottom:6px;">
+        <b style="color:#fbbf24">1–2 Transit</b> (yolcu YOK) · <b style="color:#38bdf8">3–9 Ticari</b> (yolcu VAR) · <b style="color:#4ade80">ICAO antlaşmayla tanınan: sadece 1–5</b> (6–9 "so-called").
+      </div>
+      <table class="hak">
+        <tr><th>#</th><th>Şifre</th><th>Net Örnek</th></tr>
+        <tr><td><span class="num tr">1</span></td><td><b>Üstten geç</b></td><td>Almanya'ya inmeden Fransa'ya uç</td></tr>
+        <tr><td><span class="num tr">2</span></td><td><b>Teknik iniş</b></td><td>Yolcu almadan sadece yakıt/arıza inişi</td></tr>
+        <tr><td><span class="num">3</span></td><td><b>Götür / Bırak</b></td><td>THY İstanbul'dan alıp Tokyo'da indirir</td></tr>
+        <tr><td><span class="num">4</span></td><td><b>Getir / Al</b></td><td>THY Tokyo'dan alıp İstanbul'a getirir</td></tr>
+        <tr><td><span class="num">5</span></td><td><b>Yabancı durak</b></td><td><b>Emirates</b> Milano–NY / <b>Singapore</b> SG–Frankfurt–NY</td></tr>
+        <tr><td><span class="num">6</span></td><td><b>Kendi evin (Hub)</b></td><td><b>THY</b> Londra→<b>İstanbul</b>→Tokyo / <b>Copa</b> Panama</td></tr>
+        <tr><td><span class="num">7</span></td><td><b>Evsiz (A yok)</b></td><td>Kendi ülkesine hiç bağlanmadan B↔C</td></tr>
+        <tr><td><span class="num kb">8</span></td><td><b>Ardışık Kabotaj</b></td><td>İç hat ama dışarıya bağlı (AB dışında nadir)</td></tr>
+        <tr><td><span class="num kb">9</span></td><td><b>Bağımsız Kabotaj</b></td><td>Yabancının sadece o ülke içi (Ankara–İzmir)</td></tr>
+      </table>
+      <ul class="list" style="margin-top:8px;">
+        <li class="trap"><span class="warn">Altın Kural:</span> Durak <b>yabancı ülkedeyse 5</b>, <b>kendi ülkendeyse 6</b>! Kabotaj <b>8 ve 9</b> (7 değil!). <span class="k">Şikago m.7</span> kabotajı yasaklama hakkı verir. Türkiye ağı: <span class="k">175 ülke</span>.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h2>KART 4 · Hafta 12: Sayılar & Formül</h2><span class="pill">Garanti 4-5 soru</span></div>
+      <ul class="list">
+        <li class="ok"><span class="grn">TEK FORMÜL:</span> <span class="k">RPK</span> = Talep (2025 <span class="hi">+%5,3</span>) · <span class="k">ASK</span> = Arz/Kapasite (+%5,2) · <span class="k">Doluluk (LF/PLF) = RPK ÷ ASK</span> (R üstte! 2025 rekor: <span class="grn">%83,6</span>).</li>
+        <li class="gold"><span class="amb">IATA 2026 Kâr Tahmini:</span> $41 mlr → <span class="warn">$23 milyar</span>'a yarıya düştü! (Yolcu rekor ~5,1 mlr ama <span class="k">yakıt/gider +%13</span> ve Orta Doğu aksaklıkları).</li>
+        <li><span class="hi">2025 En Yoğun Havalimanları (ACI, 9,8 mlr toplam):</span> <span class="k">1. Atlanta (106,3 mn)</span> · Uluslararası 1.: <span class="k">Dubai (95,2 mn)</span> · <span class="grn">İstanbul: 8. (84,4 mn)</span>.</li>
+        <li><span class="hi">Türkiye Yolcu (DHMİ):</span> 2025 rekor = <span class="grn">247,1 milyon</span> · Ocak–Ekim 2026 (10 ay) = <span class="k">216,8 milyon</span>.</li>
+        <li class="trap"><span class="warn">Veri Tuzağı:</span> 10 aylık (216,8) ile 12 aylık (247,1) <span class="warn">KIYASLANMAZ!</span> Doğrusu: <span class="grn">Aynı dönemin iki yılı, aynı kaynak</span>. (IATA havayolu 5,1 mlr; ACI havalimanı 9,8 mlr sayar — çelişmez.)</li>
+        <li><span class="hi">THY (Ekim 2026):</span> <span class="k">571 uçak</span> (sadece THY, Türkiye toplamı değil!) · En hızlı büyüyen: <span class="grn">Uzak Doğu (+%18,5)</span> · Düşen: <span class="warn">Orta Doğu (-%15,4)</span>.</li>
+        <li><span class="hi">SHGM Emniyet Bülteni 2025:</span> <span class="k">8.023 olay raporu</span> (en sık: <span class="k">kuş çarpması - 4.012</span>). Rapor artışı = daha güvensiz demek DEĞİL.</li>
+        <li><span class="hi">SAF yakıt payı:</span> Sadece <span class="k">%0,8</span> (2–5 kat pahalı).</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- TAB 2: 25 FLASHCARD -->
+  <section id="flash" class="panel">
+    <div class="fc-bar">
+      <div style="font-size:13px;color:var(--muted);">Kartın üstüne bas → cevabı gör (<b id="fcDoneCount" style="color:#4ade80">0</b>/25 ezberlendi)</div>
+      <div style="display:flex;gap:6px;">
+        <button class="btn" onclick="toggleAllFC(true)">Hepsini Aç</button>
+        <button class="btn" onclick="toggleAllFC(false)">Kapat</button>
+        <button class="btn pri" onclick="shuffleFC()">Karıştır</button>
+      </div>
+    </div>
+    <div id="fcList"></div>
+  </section>
+
+  <!-- TAB 3: QUICK QUIZ -->
+  <section id="quiz" class="panel">
+    <div class="score-bar">
+      <div>Doğru: <span id="qRight" style="color:#4ade80">0</span> · Yanlış: <span id="qWrong" style="color:#f87171">0</span> · (<span id="qProg">0</span>/<span id="qTotal">25</span>)</div>
+      <div style="display:flex;gap:6px;">
+        <button class="btn red-btn" id="retryWrongBtn" onclick="startQuiz(true)" style="display:none;">Yanlışları Tekrarla</button>
+        <button class="btn pri" onclick="startQuiz(false)">Karıştır & Başla</button>
+      </div>
+    </div>
+    <div id="quizResult" class="info-strip" style="display:none;"></div>
+    <div id="quizWrap"></div>
+  </section>
+
+  <div class="foot-link">
+    Zor 55 soruluk eski versiyon için: <a href="zor.html">Eski Zor Mod'u Aç →</a>
+  </div>
+</main>
+
+<script>
+const QS = [
+  // Hafta 9
+  {h:"H9",q:"1) Yürürlüğe GİRMEMİŞ olan uluslararası anlaşma hangisidir?",opts:["Paris (1919)","Madrid (1926)","Havana (1928)","Şikago (1944)"],a:1,e:"Şifre: M = Madrid = Maalesef yürürlüğe girmedi."},
+  {h:"H9",q:"2) Şikago Konvansiyonu ikili anlaşma ihtiyacını neden doğurmuştur?",opts:["Hükümleri genel ve çerçeve niteliğinde olduğu için","Hiç imzalanmadığı için","Sadece ABD'yi bağladığı için","ICAO'yu kurmadığı için"],a:0,e:"Şikago genel çerçeve çizdi; frekans/kapasite/hak gibi ticari ayrıntılar ikili anlaşmalara kaldı."},
+  {h:"H9",q:"3) Transit Anlaşması'nın 135, Taşımacılık Anlaşması'nın sadece 11 tarafı olması neyi gösterir?",opts:["Taşımacılık daha çok kabul görmüştür","Devletler geniş ticari hakları çok taraflı vermekte isteksizdi","İkisi de yürürlüğe girmemiştir","Taraf sayıları eşittir"],a:1,e:"Devletler geçiş/teknik inişi (1-2) kolayca verdi ama ticari hakları (3-5) ikili pazarlığa sakladı."},
+  {h:"H9",q:"4) 1946 Bermuda Anlaşması hangi iki devlet arasındadır?",opts:["ABD – Fransa","ABD – İngiltere","İngiltere – Almanya","ABD – Japonya"],a:1,e:"İlk ikili hava hizmetleri anlaşması ABD ve İngiltere arasındadır."},
+  {h:"H9",q:"5) Hangisi ikili hava ulaştırma anlaşmalarının belirlediği konulardan DEĞİLDİR?",opts:["Frekans (sefer sayısı)","Trafik hakları","Pilot lisans sınav soruları","Vergi ve harçlar"],a:2,e:"İkili anlaşmalar pazar erişimini (frekans, kapasite, hak, vergi) belirler; lisans sınavı ulusal SHGM işidir."},
+  {h:"H9",q:"6) Türkiye–Çin 2025 mutabakatında haftalık yolcu frekansı nasıl değişti?",opts:["21 → 49","49 → 21","5 → 10","14 → 28"],a:0,e:"SHGM–CAAC 2025 mutabakatıyla haftalık yolcu frekansı 21'den 49'a çıktı."},
+  {h:"H9",q:"7) Uçak içinde kuraldışı yolcu davranışında yargı yetkisini genişleten metin hangisidir?",opts:["Varşova (1929)","Madrid (1926)","Montreal Protokolü (2014)","Havana (1928)"],a:2,e:"Montreal Protokolü (2014), Tokyo 1963'ü değiştirerek kuraldışı yolcuda yargı yetkisini genişletir."},
+  {h:"H9",q:"8) Montreal 1971 ile Montreal 1999 arasındaki temel fark nedir?",opts:["İkisi de aynı konuyu düzenler","1971 sabotaj, 1999 sorumluluk (bagaj/tazminat)","1971 bagaj, 1999 sabotaj","Hiçbiri ICAO ile ilgili değil"],a:1,e:"1971 = sivil havacılığa karşı sabotaj; 1999 = taşıyıcı sorumluluğu (bagaj limiti 1.519 SDR ≈ 2.000$)."},
+  {h:"H9",q:"9) Yabancı havayolunun iç hatlarda yolcu taşımasına izin verilmemesi hangi kavramdır?",opts:["Kod paylaşımı","Kabotaj yasağı","Frekans artışı","Konsensüs"],a:1,e:"İç hat taşımacılığı kabotajdır; Şikago m.7 ile yabancıya kapatılabilir."},
+
+  // Hafta 10
+  {h:"H10",q:"10) 2920 sayılı Türk Sivil Havacılık Kanunu hangi tarihte kabul edilmiştir?",opts:["14.10.1983","07.12.1944","04.04.1947","18.09.2026"],a:0,e:"2920 sayılı Kanun: 14 Ekim 1983. (7.12.1944 Şikago, 4.4.1947 ICAO kuruluşu.)"},
+  {h:"H10",q:"11) Türk hava sahasında kule / hava trafik kontrol hizmetini hangi kurum işletir?",opts:["SHGM","DHMİ","ICAO","IATA"],a:1,e:"DHMİ = Direksiyon = Havalimanı ve hava trafik kontrol hizmetini İŞLETİR (1933'ten beri)."},
+  {h:"H10",q:"12) Düzenleyen ve işleten ayrımında doğru eşleşme hangisidir?",opts:["DHMİ düzenler, SHGM işletir","SHGM düzenler, DHMİ işletir","İkisi de işletir","İkisi de düzenler"],a:1,e:"SHGM düzenler/denetler/lisans verir; DHMİ havalimanı ve kuleyi işletir."},
+  {h:"H10",q:"13) Kanunun ışığında alanları ayrıntılandıran düzenleme türü hangisidir?",opts:["Anayasa","Yönetmelik (SHY)","Gazete ilanı","Sadece talimat"],a:1,e:"Merdiven: Kanun (çerçeve) → Yönetmelik/SHY (ayrıntı) → Talimat (uygulama)."},
+  {h:"H10",q:"14) SHY-GÜVENLİK (22 Mayıs 2026) hangi ICAO Annex'ine dayanır?",opts:["Annex 17","Annex 6","Annex 14","Annex 21"],a:0,e:"Annex 17 = Güvenlik (security). İçişleri + Ulaştırma Bakanlığı birlikte yayımladı. ICAO Annex doğrudan kanun olmaz!"},
+  {h:"H10",q:"15) SHY-OLAY'a (18 Eylül 2026) göre emniyet olayı bildirim süresi kaçtır ve hangi yönetmelik kalktı?",opts:["7 gün · SHY-1","72 saat · SHY 65-02","30 gün · SHY-6A","72 gün · SHY-SMS"],a:1,e:"SHY-OLAY: 72 saatte bildirim (14g risk, 30g ön, 90g nihai) ve eski SHY 65-02'yi yürürlükten kaldırdı."},
+  {h:"H10",q:"16) Türk havayollarının Çin sefer sayısını artıran mutabakatı hangi kurum imzaladı?",opts:["SHGM","DHMİ","IATA","ACI"],a:0,e:"SHGM hem düzenleyici, hem denetleyici, hem uluslararası mutabakat temsilcisidir."},
+
+  // Hafta 11
+  {h:"H11",q:"17) Türk uçağı Almanya'ya inmeden üzerinden geçerek Fransa'ya gidiyor. Hangi hak?",opts:["1. hak","2. hak","3. hak","8. hak"],a:0,e:"1. hak = inmeden üstten geçiş. 2. hak = sadece teknik iniş (yakıt/arıza)."},
+  {h:"H11",q:"18) THY İstanbul'dan aldığı yolcuyu Tokyo'da indiriyorsa hangi hak; Tokyo'dan İstanbul'a getiriyorsa hangi hak?",opts:["2. hak / 1. hak","3. hak / 4. hak","4. hak / 3. hak","5. hak / 6. hak"],a:1,e:"3. hak = Götür/Bırak (A→B), 4. hak = Getir/Al (B→A)."},
+  {h:"H11",q:"19) Emirates'in Milano–New York seferinde Milano'dan yolcu alması hangi haktır?",opts:["3. hak","4. hak","5. hak","6. hak"],a:2,e:"Durak YABANCI ülkedeyse (Milano) = 5. hak. Durak KENDİ ülkendeyse (hub) = 6. hak (Copa Panama / THY İstanbul)."},
+  {h:"H11",q:"20) Hak veren ülke ile üçüncü ülke arasında, kendi ülkesine HİÇ bağlanmadan taşıma hangi haktır?",opts:["5. hak","6. hak","7. hak","9. hak"],a:2,e:"7. hak = Evsiz hak (kendi ülken seferin hiçbir yerinde yok). Çok nadir verilir."},
+  {h:"H11",q:"21) Tamamen hak veren ülkenin sınırları içinde kalan bağımsız iç hat (kabotaj) hangi haktır? ICAO antlaşmayla kaç hakkı tanır?",opts:["8. hak · 1–9","9. hak · 1–5","7. hak · 1–2","6. hak · 6–9"],a:1,e:"9. hak = Bağımsız kabotaj (8 ardışık kabotaj). ICAO antlaşmayla sadece ilk 5 hakkı (1–5) tanır."},
+
+  // Hafta 12
+  {h:"H12",q:"22) Doluluk oranı (PLF/LF) nasıl hesaplanır ve 2025 küresel RPK artışı kaçtır?",opts:["ASK ÷ RPK · %2,1","RPK ÷ ASK · +%5,3","Yolcu ÷ uçak · %10,4","Gelir ÷ gider · %7,1"],a:1,e:"LF = RPK ÷ ASK (R üstte!). 2025'te RPK +%5,3, ASK +%5,2, doluluk rekor %83,6."},
+  {h:"H12",q:"23) IATA'nın Haziran 2026 tahminine göre küresel havacılık 2026 net kârı kaçtır?",opts:["$23 milyar","$41 milyar","$45 milyar","$76 milyar"],a:0,e:"$41 mlr'dan $23 mlr'a yarıya indi (nedeni yakıt/gider +%13 ve Orta Doğu şoku)."},
+  {h:"H12",q:"24) ACI 2025 toplam yolcu sıralamasında 1. havalimanı ve İstanbul'un sırası nedir?",opts:["Dubai (1.) · İstanbul (5.)","Atlanta (1.) · İstanbul (8.)","Tokyo (1.) · İstanbul (10.)","İstanbul (1.) · Atlanta (8.)"],a:1,e:"Toplamda 1. Atlanta (106,3 mn), Uluslararası 1. Dubai (95,2 mn), İstanbul 8. (84,4 mn)."},
+  {h:"H12",q:"25) 2025 Türkiye yolcusu / Oca–Eki 2026 / THY en hızlı büyüyen bölge / SHGM olay raporu hangisi?",opts:["132 mn / 84,5 mn / Avrupa / 5.306","247,1 mn / 216,8 mn / Uzak Doğu / 8.023","216,8 mn / 247,1 mn / Orta Doğu / 4.012","247,1 mn / 132 mn / Amerika / 1.928"],a:1,e:"2025: 247,1 mn · 10 ay 2026: 216,8 mn (kıyaslanmaz!) · THY 571 uçak, Uzak Doğu +%18,5 · SHGM 8.023 rapor (en çok kuş çarpması)."}
+];
+
+let fcOrder = QS.map((_,i)=>i);
+let fcDone = new Set();
+
+function showTab(id, el){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  el.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function renderFC(){
+  const wrap = document.getElementById('fcList');
+  wrap.innerHTML = '';
+  document.getElementById('fcDoneCount').textContent = fcDone.size;
+  fcOrder.forEach(idx=>{
+    const item = QS[idx];
+    const div = document.createElement('div');
+    div.className = 'fc-item' + (fcDone.has(idx)?' done':'');
+    div.innerHTML = `
+      <div class="fc-q"><span class="fc-tag">[${item.h}]</span>${item.q}</div>
+      <div class="fc-hint">👆 Cevabı görmek için dokun</div>
+      <div class="fc-ans">✓ ${item.opts[item.a]}<div style="font-weight:500;font-size:12.5px;color:#cbd5e1;margin-top:4px;">${item.e}</div></div>
+      <div class="fc-actions">
+        <button class="btn grn-btn" onclick="markFC(event,${idx},true)">✓ Biliyorum</button>
+        <button class="btn red-btn" onclick="markFC(event,${idx},false)">↺ Tekrar Bak</button>
+      </div>`;
+    div.onclick = (e)=>{ if(e.target.tagName==='BUTTON') return; div.classList.toggle('open'); };
+    wrap.appendChild(div);
+  });
+}
+function markFC(e,idx,ok){
+  e.stopPropagation();
+  if(ok) fcDone.add(idx); else fcDone.delete(idx);
+  renderFC();
+}
+function toggleAllFC(open){
+  document.querySelectorAll('.fc-item').forEach(el=>el.classList.toggle('open',open));
+}
+function shuffleFC(){
+  for(let i=fcOrder.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[fcOrder[i],fcOrder[j]]=[fcOrder[j],fcOrder[i]];}
+  renderFC();
+}
+
+// Quiz
+let curList = [], rightC = 0, wrongIds = new Set(), answered = 0;
+function shuffleArr(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+  return a;
+}
+function startQuiz(onlyWrong){
+  const pool = onlyWrong && wrongIds.size ? Array.from(wrongIds) : QS.map((_,i)=>i);
+  curList = shuffleArr(pool);
+  rightC = 0; answered = 0; wrongIds = new Set();
+  document.getElementById('qRight').textContent = '0';
+  document.getElementById('qWrong').textContent = '0';
+  document.getElementById('qProg').textContent = '0';
+  document.getElementById('qTotal').textContent = curList.length;
+  document.getElementById('retryWrongBtn').style.display = 'none';
+  document.getElementById('quizResult').style.display = 'none';
+
+  const wrap = document.getElementById('quizWrap');
+  wrap.innerHTML = '';
+  curList.forEach((qIdx, pos)=>{
+    const item = QS[qIdx];
+    const optPairs = shuffleArr(item.opts.map((t,i)=>({t, ok:i===item.a})));
+    const box = document.createElement('div');
+    box.className = 'q-box';
+    box.innerHTML = `
+      <div class="q-meta"><span>Soru ${pos+1} / ${curList.length}</span><span>${item.h}</span></div>
+      <div class="q-txt">${item.q.replace(/^\d+\)\s*/,'')}</div>
+      <div class="opts"></div>
+      <div class="exp">${item.e}</div>`;
+    const optsDiv = box.querySelector('.opts');
+    const expDiv = box.querySelector('.exp');
+    const letters = ['A','B','C','D'];
+    optPairs.forEach((op, oi)=>{
+      const b = document.createElement('button');
+      b.className = 'opt';
+      b.textContent = `${letters[oi]}) ${op.t}`;
+      b.onclick = ()=>{
+        const allBtns = optsDiv.querySelectorAll('.opt');
+        allBtns.forEach((x, xi)=>{
+          x.disabled = true;
+          if(optPairs[xi].ok) x.classList.add('correct');
+        });
+        if(op.ok){ rightC++; }
+        else { b.classList.add('wrong'); wrongIds.add(qIdx); }
+        answered++;
+        expDiv.classList.add('show');
+        document.getElementById('qRight').textContent = rightC;
+        document.getElementById('qWrong').textContent = wrongIds.size;
+        document.getElementById('qProg').textContent = answered;
+        if(wrongIds.size>0) document.getElementById('retryWrongBtn').style.display='inline-block';
+        if(answered === curList.length){
+          const pct = Math.round((rightC/curList.length)*100);
+          const res = document.getElementById('quizResult');
+          res.style.display='block';
+          res.innerHTML = `<b>Tur Bitti: ${rightC}/${curList.length} (%${pct})</b> — ` +
+            (pct>=70 ? 'Sınavda 60+ hazır kanka! Sadece yanlışlara 1 tur daha bak.' : 'Yanlışları Tekrarla tuşuna basıp sıfırla, 5 dakikada oturur!');
+          window.scrollTo({top:0,behavior:'smooth'});
+        }
+      };
+      optsDiv.appendChild(b);
+    });
+    wrap.appendChild(box);
+  });
+}
+
+renderFC();
+startQuiz(false);
+</script>
+</body>
+</html>

@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>KHM107 Sivil Havacılığa Giriş — Final Kampı (v3)</title>
+<style>
+:root {
+  --bg: #0b101b;
+  --panel: #131b2e;
+  --panel2: #19233a;
+  --border: #263554;
+  --text: #e8eefc;
+  --muted: #93a4c7;
+  --accent: #38bdf8;
+  --accent2: #818cf8;
+  --ok: #22c55e;
+  --bad: #ef4444;
+  --warn: #f59e0b;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  padding-bottom: 48px;
+}
+header {
+  background: linear-gradient(135deg, #0f172a 0%, #172554 60%, #1e1b4b 100%);
+  border-bottom: 1px solid var(--border);
+  padding: 18px 16px 14px;
+}
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 14px; }
+.badge-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.badge {
+  font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+  background: rgba(56,189,248,.14); color: var(--accent); border: 1px solid rgba(56,189,248,.3);
+}
+.badge.warn { background: rgba(245,158,11,.15); color: #fbbf24; border-color: rgba(245,158,11,.35); }
+.badge.ok { background: rgba(34,197,94,.14); color: #4ade80; border-color: rgba(34,197,94,.3); }
+h1 { font-size: 20px; font-weight: 800; letter-spacing: -.2px; }
+.sub { color: var(--muted); font-size: 13px; margin-top: 4px; }
+.tabs {
+  display: flex; gap: 6px; overflow-x: auto; padding: 12px 14px;
+  background: #0e1525; border-bottom: 1px solid var(--border);
+  position: sticky; top: 0; z-index: 30;
+}
+.tab-btn {
+  flex: 0 0 auto; padding: 9px 14px; border-radius: 10px; border: 1px solid var(--border);
+  background: var(--panel); color: var(--muted); font-weight: 700; font-size: 13px; cursor: pointer;
+  transition: .15s;
+}
+.tab-btn.active { background: var(--accent); color: #061322; border-color: var(--accent); }
+.section { display: none; padding-top: 16px; }
+.section.active { display: block; }
+.controls {
+  background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
+  padding: 14px; margin-bottom: 14px;
+}
+.mode-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.btn {
+  padding: 9px 13px; border-radius: 10px; border: 1px solid var(--border);
+  background: var(--panel2); color: var(--text); font-weight: 700; font-size: 13px; cursor: pointer;
+}
+.btn:hover { border-color: var(--accent); }
+.btn.primary { background: var(--accent); color: #051324; border-color: var(--accent); }
+.btn.warn { background: rgba(245,158,11,.18); color: #fcd34d; border-color: rgba(245,158,11,.45); }
+.stats-bar {
+  display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+  font-size: 13px; color: var(--muted); padding-top: 8px; border-top: 1px solid var(--border);
+}
+.stats-bar b { color: var(--text); }
+.q-card {
+  background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
+  padding: 16px; margin-bottom: 14px;
+}
+.q-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; align-items: center; }
+.q-num { font-size: 12px; font-weight: 800; color: var(--accent); }
+.q-tag {
+  font-size: 11px; padding: 2px 8px; border-radius: 6px;
+  background: rgba(129,140,248,.16); color: #a5b4fc; font-weight: 700;
+}
+.q-tag.hoca { background: rgba(34,197,94,.16); color: #86efac; }
+.q-tag.tuzak { background: rgba(239,68,68,.16); color: #fca5a5; }
+.q-text { font-size: 15px; font-weight: 700; margin-bottom: 12px; color: #f8fafc; }
+.opt-list { display: flex; flex-direction: column; gap: 8px; }
+.opt {
+  text-align: left; width: 100%; padding: 11px 13px; border-radius: 10px;
+  border: 1px solid var(--border); background: var(--panel2); color: var(--text);
+  font-size: 13.5px; cursor: pointer; display: flex; gap: 10px; align-items: flex-start;
+  transition: .12s;
+}
+.opt:hover:not(:disabled) { border-color: var(--accent); background: #1e2c49; }
+.opt-letter {
+  flex: 0 0 24px; height: 24px; border-radius: 6px; background: rgba(255,255,255,.07);
+  display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 12px;
+}
+.opt.correct { border-color: var(--ok); background: rgba(34,197,94,.16); }
+.opt.correct .opt-letter { background: var(--ok); color: #052e16; }
+.opt.wrong { border-color: var(--bad); background: rgba(239,68,68,.16); }
+.opt.wrong .opt-letter { background: var(--bad); color: #fff; }
+.exp {
+  margin-top: 10px; padding: 10px 12px; border-radius: 10px; font-size: 13px;
+  background: rgba(56,189,248,.08); border-left: 3px solid var(--accent); color: #dbeafe;
+  display: none;
+}
+.exp.show { display: block; }
+.report {
+  background: linear-gradient(135deg, #111c33, #172554); border: 1px solid var(--accent);
+  border-radius: 14px; padding: 16px; margin-bottom: 16px; display: none;
+}
+.report.show { display: block; }
+.report-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-top: 10px; }
+.rep-box { background: rgba(0,0,0,.25); padding: 9px 11px; border-radius: 10px; font-size: 12.5px; }
+.card {
+  background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
+  padding: 15px; margin-bottom: 14px;
+}
+.card h2 { font-size: 16px; color: var(--accent); margin-bottom: 10px; }
+.card h3 { font-size: 14px; color: #fcd34d; margin: 12px 0 6px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 6px; }
+th, td { border: 1px solid var(--border); padding: 8px 9px; text-align: left; vertical-align: top; }
+th { background: var(--panel2); color: var(--accent); font-weight: 700; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
+.mini-card {
+  background: var(--panel2); border: 1px solid var(--border); border-radius: 12px; padding: 12px;
+}
+.mini-card .num { font-size: 18px; font-weight: 900; color: var(--accent); }
+.mini-card .lbl { font-size: 12px; color: var(--muted); }
+.trap-row {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px;
+}
+@media (max-width: 600px) { .trap-row { grid-template-columns: 1fr; } }
+.trap-no { background: rgba(239,68,68,.12); border: 1px solid rgba(239,68,68,.35); padding: 9px 11px; border-radius: 10px; font-size: 13px; }
+.trap-yes { background: rgba(34,197,94,.12); border: 1px solid rgba(34,197,94,.35); padding: 9px 11px; border-radius: 10px; font-size: 13px; }
+.freedom-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 10px; }
+.f-box { background: var(--panel2); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+.f-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
+.f-title { font-weight: 800; color: #f8fafc; font-size: 14px; }
+.f-pill { font-size: 11px; padding: 2px 7px; border-radius: 999px; font-weight: 700; background: rgba(56,189,248,.15); color: var(--accent); }
+.f-pill.kab { background: rgba(239,68,68,.18); color: #fca5a5; }
+.f-pill.tr { background: rgba(34,197,94,.16); color: #86efac; }
+.f-route { font-family: ui-monospace, Consolas, monospace; font-size: 12px; color: #fcd34d; margin: 4px 0; }
+.f-desc { font-size: 12.5px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="badge-row">
+      <span class="badge warn">23 Aralık Çarşamba · 13:00–13:45 · MYO 201 / 202</span>
+      <span class="badge ok">Hafta 9 + 10 + 11 + 12 (4 Final PDF'i Tam Kapsam)</span>
+      <span class="badge">v3 Eşit Uzunluk · Tam Karışık</span>
+    </div>
+    <h1>KHM107 Sivil Havacılığa Giriş — Final Kampı</h1>
+    <div class="sub">Öğr. Gör. Sabiha Dilan Ünal · 55 Soru (Hocanın Mini Quiz & Kahoot'ları + Kronoloji + Tuzaklar) · Her Turda Soru ve Şık Karışır</div>
+  </div>
+</header>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="showTab('quiz', this)">1. Zor Mod Sınav (55 Soru)</button>
+  <button class="tab-btn" onclick="showTab('chrono', this)">2. Altın Kronoloji & Sayılar</button>
+  <button class="tab-btn" onclick="showTab('freedoms', this)">3. 9 Trafik Hakkı & SHY</button>
+  <button class="tab-btn" onclick="showTab('traps', this)">4. Tuzaklar & 40 Altın Madde</button>
+</div>
+
+<div class="wrap">
+  <!-- TAB 1: QUIZ -->
+  <div id="tab-quiz" class="section active">
+    <div class="controls">
+      <div class="mode-row">
+        <button class="btn primary" onclick="startQuiz('all')">Tam Final (55 Soru Karışık)</button>
+        <button class="btn" onclick="startQuiz('hoca')">Hocanın Quiz & Kahoot'ları (36 Soru)</button>
+        <button class="btn" onclick="startQuiz('trap')">Tuzak & Kronoloji Kampı (29 Soru)</button>
+        <button class="btn warn" id="wrongBtn" onclick="startQuiz('wrong')">Yanlışları Tekrar Çöz (0)</button>
+      </div>
+      <div class="mode-row">
+        <button class="btn" onclick="startQuiz('Hafta 9')">Hafta 9: Anlaşmalar</button>
+        <button class="btn" onclick="startQuiz('Hafta 10')">Hafta 10: SHGM/DHMİ</button>
+        <button class="btn" onclick="startQuiz('Hafta 11')">Hafta 11: 9 Hak</button>
+        <button class="btn" onclick="startQuiz('Hafta 12')">Hafta 12: Veriler</button>
+      </div>
+      <div class="stats-bar">
+        <div>Mod: <b id="modeLabel">Tam Final</b></div>
+        <div>Doğru: <b id="okCnt" style="color:var(--ok)">0</b> · Yanlış: <b id="badCnt" style="color:var(--bad)">0</b> · İlerleme: <b id="progCnt">0/55</b></div>
+        <div>Süre: <b id="timer">00:00</b></div>
+      </div>
+    </div>
+
+    <div id="reportBox" class="report"></div>
+    <div id="quizContainer"></div>
+  </div>
+
+  <!-- TAB 2: CHRONO & NUMBERS -->
+  <div id="tab-chrono" class="section">
+    <div class="card">
+      <h2>1. Tam Kronoloji Çizelgesi (ATA101 Dersi: Tarih Sırasını Kaçırma!)</h2>
+      <table>
+        <thead><tr><th>Tarih</th><th>Olay / Anlaşma / Kurum</th><th>Sınavlık Kritik Not</th></tr></thead>
+        <tbody>
+          <tr><td><b>1919</b></td><td>Paris Konvansiyonu</td><td>İlk geniş kapsamlı konvansiyon (27 devlet), 11 Tem 1922 yürürlük, sonra yürürlükten kalktı.</td></tr>
+          <tr><td><b>1926</b></td><td>Madrid Konvansiyonu</td><td>İspanya öncülüğü — <b>HİÇ YÜRÜRLÜĞE GİRMEDİ!</b> (Sınav klasiği)</td></tr>
+          <tr><td><b>1928</b></td><td>Havana Konvansiyonu</td><td>ABD öncülüğü — Şikago yürürlüğe girince yürürlükten kalktı.</td></tr>
+          <tr><td><b>12 Eki 1929</b></td><td>Varşova Konvansiyonu</td><td>İlk taşıyıcı sorumluluğu (bilet, bagaj kuponu, konşimento). Yürürlük: <b>13 Şub 1933</b>.</td></tr>
+          <tr><td><b>1933</b></td><td>DHMİ Kökeni</td><td>DHMİ sitesine göre 1933'ten beri hizmet verir (1984'te 233 s. KHK ile KİT).</td></tr>
+          <tr><td><b>7 Ara 1944</b></td><td>Şikago Konvansiyonu + 2 Anlaşma</td><td>ICAO'nun çerçevesi. Aynı gün <b>Transit (135 taraf)</b> ve <b>Taşımacılık (11 taraf)</b> imzalandı.</td></tr>
+          <tr><td><b>6 Haz 1945</b></td><td>Türkiye Kabul Tarihi</td><td>Türkiye Transit & Taşımacılık'ı kabul etti (<b>5. serbesti için çekince</b> koydu).</td></tr>
+          <tr><td><b>1946</b></td><td>Bermuda I Anlaşması</td><td>İlk ikili hava hizmetleri anlaşması (<b>ABD – İngiltere</b>).</td></tr>
+          <tr><td><b>4 Nis 1947</b></td><td>ICAO Resmen Kuruldu</td><td>Yeterli onay tamamlanınca geçici <b>PICAO → ICAO</b> oldu.</td></tr>
+          <tr><td><b>1954</b></td><td>Sivil Havacılık Dairesi Bşk.</td><td>SHGM'nin ilk kurumsal çekirdeği.</td></tr>
+          <tr><td><b>1955</b></td><td>Lahey Protokolü + ECAC</td><td><b>Lahey 1955</b> Varşova'yı değiştirir (yürürlük 1963). Türkiye <b>ECAC kurucu üyesi (1955)</b>.</td></tr>
+          <tr><td><b>14 Eyl 1963</b></td><td>Tokyo Konvansiyonu</td><td>Uçak içinde işlenen suçlar ve bazı eylemler.</td></tr>
+          <tr><td><b>16 Ara 1970</b></td><td>Lahey Konvansiyonu</td><td>Uçağın hukuka aykırı ele geçirilmesi (<b>uçak kaçırma / hijack</b>).</td></tr>
+          <tr><td><b>23 Eyl 1971</b></td><td>Montreal Konvansiyonu (1971)</td><td>Sivil havacılık güvenliğine karşı eylemler (<b>sabotaj</b>).</td></tr>
+          <tr><td><b>23 Tem 1977</b></td><td>Bermuda II (UK–ABD)</td><td>Heathrow geçidi, iki belirlenen havayolu, oybirliği kısıtı (son revizyon 1995).</td></tr>
+          <tr><td><b>14 Eki 1983</b></td><td>2920 Sayılı Kanun</td><td><b>Türk Sivil Havacılık Kanunu</b> (hava egemenliği, sicil, personel, kaza, taşıma sözleşmesi).</td></tr>
+          <tr><td><b>1987</b></td><td>SHGM Yeniden Yapılanma</td><td>Sivil Havacılık Genel Müdürlüğü oldu (2018 CBK No.4; 2024 ICAO USAP-CMA <b>"ileri"</b>).</td></tr>
+          <tr><td><b>1 Mar 1989</b></td><td>EUROCONTROL Üyeliği</td><td>Türkiye 1 Mart 1989'dan beri EUROCONTROL üyesidir.</td></tr>
+          <tr><td><b>1999 (yür. 2003)</b></td><td>Montreal Konvansiyonu (1999)</td><td>Varşova'nın modern hali: <b>taşıyıcı sorumluluğu</b> (139 taraf, limitler 5 yılda bir güncellenir).</td></tr>
+          <tr><td><b>30 Nis 2007 / 30 Mar 2008</b></td><td>AB–ABD Açık Gökyüzü</td><td>30 Nis 2007 imza, <b>30 Mar 2008 yürürlük</b> → Bermuda II sona erdi.</td></tr>
+          <tr><td><b>2010</b></td><td>Pekin Konvansiyonu & Protokolü</td><td>1971 sabotajı modernize eder, 1970'i tamamlar, <b>siber saldırıları</b> kapsar (45 taraf).</td></tr>
+          <tr><td><b>2014</b></td><td>Montreal Protokolü (2014)</td><td>Tokyo 1963'ü değiştirir: <b>kuraldışı yolcuda (unruly)</b> yargı yetkisini genişletir (42 taraf).</td></tr>
+          <tr><td><b>28 Ara 2024</b></td><td>Montreal 1999 Limit Güncellemesi</td><td>2003'ten beri 4. gözden geçirme (1 SDR = 1,33318 $).</td></tr>
+          <tr><td><b>14 May 2025</b></td><td>Türkiye–Çin MoU (SHGM–CAAC)</td><td>Pekin'de imza: haftalık yolcu frekansı <b>21 → 49</b> (+ Çengdu, Şian, Urumçi).</td></tr>
+          <tr><td><b>22 May 2026</b></td><td>SHY-GÜVENLİK (RG 33261)</td><td>İçişleri + UAB ortak yayım; <b>ICAO Annex 17 & 9</b> + ECAC Doc.30 Part II.</td></tr>
+          <tr><td><b>13 Ağu 2026</b></td><td>Türkiye–Filipinler MoU (SHGM–DOTr)</td><td>Manila <b>14/hafta</b>, diğer noktalar sınırsız, ortak uç nokta var, <b>kabotaj yok</b>.</td></tr>
+          <tr><td><b>18 Eyl 2026</b></td><td>SHY-OLAY (RG 33374)</td><td><b>SHY 65-02'yi kaldırır!</b> Annex 13 & 19 + AB 376/2014. 72s / 14g / 30g / 90g.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>2. Montreal 1999 Güncel Sorumluluk Limitleri (28 Aralık 2024)</h2>
+      <table>
+        <thead><tr><th>Zarar Türü</th><th>Önceki Limit (SDR)</th><th>Yeni Limit (SDR)</th><th>Yaklaşık ABD Doları</th></tr></thead>
+        <tbody>
+          <tr><td><b>Ölüm / Yaralanma</b></td><td>128.821</td><td><b>151.880 SDR</b></td><td>≈ $202.500</td></tr>
+          <tr><td><b>Gecikme</b></td><td>5.346</td><td><b>6.303 SDR</b></td><td>≈ $8.400</td></tr>
+          <tr><td><b>Bagaj</b></td><td>1.288</td><td><b>1.519 SDR</b></td><td>≈ $2.000</td></tr>
+          <tr><td><b>Kargo (kg başına)</b></td><td>22</td><td><b>26 SDR / kg</b></td><td>≈ $35 / kg</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>3. Hafta 10 & 12 Altın Sayılar Panosu (Kahoot Favorileri!)</h2>
+      <div class="grid2">
+        <div class="mini-card"><div class="num">72 saat / 14g / 30g / 90g</div><div class="lbl"><b>SHY-OLAY (18 Eyl 2026):</b> Bildirim → Risk değ. → SHGM ön rapor → Nihai iç rapor</div></div>
+        <div class="mini-card"><div class="num">+%5,3 · +%5,2 · %83,6</div><div class="lbl"><b>IATA 2025:</b> RPK +%5,3 · ASK +%5,2 · Doluluk (RPK÷ASK) %83,6 rekor</div></div>
+        <div class="mini-card"><div class="num">$45 → $41 → $23 mlr</div><div class="lbl"><b>IATA Net Kâr:</b> 2025 ($45 mlr, %4,2) → 2026 eski ($41) → Haz 2026 yeni ($23 mlr, %2,0, $4,50/yolcu)</div></div>
+        <div class="mini-card"><div class="num">$351 mlr (%31,4)</div><div class="lbl"><b>2026 Yakıt Gideri:</b> Toplam gider $1,117 trilyon (+%13), gelir ~+%9,5</div></div>
+        <div class="mini-card"><div class="num">9,8 mlr · %9 / %16</div><div class="lbl"><b>ACI 2025 Havalimanı:</b> 9,8 mlr yolcu (IATA ~5,1 mlr). İlk 10 payı %9, ilk 20 %16.</div></div>
+        <div class="mini-card"><div class="num">1. ATL · 2. DXB · 8. IST</div><div class="lbl"><b>2025 Yoğunluk:</b> Atlanta 106,3 mn, Dubai 95,2 mn (uluslararası 1.), IST 84,4 mn (uluslararası 6.)</div></div>
+        <div class="mini-card"><div class="num">247,1 mn · 216,8 mn</div><div class="lbl"><b>Türkiye DHMİ:</b> 2025 tam yıl 247,1 mn (2.507.399 uçak; IST+SAW 132 mn). Oca–Eki 2026 (10 ay): 216,8 mn!</div></div>
+        <div class="mini-card"><div class="num">571 uçak · +%18,5 / −%15,4</div><div class="lbl"><b>THY Oca–Eki 2026:</b> 571 uçak, 358 nokta, 81,5 mn yolcu. Uzak Doğu +%18,5, Orta Doğu −%15,4.</div></div>
+        <div class="mini-card"><div class="num">8.023 rapor · 4.012 BIRD</div><div class="lbl"><b>SHGM Emniyet 2025:</b> 1.928.411 hareket, 8.023 rapor (+%51), 41,60/10k, en sık kuş çarpması.</div></div>
+        <div class="mini-card"><div class="num">2,4 mn t (%0,8) · 2–5x</div><div class="lbl"><b>SAF 2026:</b> Yakıt payı %0,8, maliyet $4,3 mlr, fiyat 2–5 kat. CORSIA = ICAO çerçevesi.</div></div>
+        <div class="mini-card"><div class="num">793 · 9.000+ · 2031–34</div><div class="lbl"><b>Uçak Arzı:</b> Airbus 2025 teslimat 793, 9.000+ stok, 5.000+ depoda, normalleşme 2031–34.</div></div>
+        <div class="mini-card"><div class="num">600 → 700 → 800 → 1000</div><div class="lbl"><b>THY Filo Hedefi:</b> 2028 (600) · 2031 (700) · 2033 (800) · 2036 (1000 uçak).</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3: 9 FREEDOMS & SHY -->
+  <div id="tab-freedoms" class="section">
+    <div class="card">
+      <h2>9 Hava Trafik Hakkı (Serbestiler) — A: Havayolu Ülkesi · B: Hak Veren Ülke · C: 3. Ülke</h2>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:10px;">
+        <b>ICAO Kuralı:</b> Antlaşmayla tanınan ilk <b>5 hak</b> (1–2 Transit Anlaşması, 1–5 Taşımacılık Anlaşması). <b>6–9</b> "so-called" (sözde) özgürlüklerdir.
+      </p>
+      <div class="freedom-grid">
+        <div class="f-box"><div class="f-head"><span class="f-title">1. Hak — Üstten Geçiş</span><span class="f-pill tr">Transit</span></div><div class="f-route">A ──(B üstünden inmeden)──▶ C</div><div class="f-desc">Yolcu/yük yok. Örn: Türk uçağı Almanya üstünden inmeden Fransa'ya geçer.</div></div>
+        <div class="f-box"><div class="f-head"><span class="f-title">2. Hak — Teknik İniş</span><span class="f-pill tr">Transit</span></div><div class="f-route">A ──▶ B (yakıt/arıza) ──▶ C</div><div class="f-desc">Ticari olmayan iniş; yolcu/yük/posta alınıp indirilmez.</div></div>
+        <div class="f-box"><div class="f-head"><span class="f-title">3. Hak — Bırakma (Outbound)</span><span class="f-pill">Ticari</span></div><div class="f-route">A (al) ────────▶ B (indir)</div><div class="f-desc">Kendi ülkesinden yolcu/yük alıp hak veren ülkede indirir (İstanbul → Tokyo).</div></div>
+        <div class="f-box"><div class="f-head"><span class="f-title">4. Hak — Alma (Inbound)</span><span class="f-pill">Ticari</span></div><div class="f-route">B (al) ────────▶ A (getir)</div><div class="f-desc">Hak veren ülkeden yolcu/yük alıp kendi ülkesine getirir (Tokyo → İstanbul).</div></div>
+        <div class="f-box"><div class="f-head"><span class="f-title">5. Hak — 3. Ülkeye Devam</span><span class="f-pill">Ticari · Durak B</span></div><div class="f-route">A ──▶ B (yolcu al) ──▶ C</div><div class="f-desc">Sefer A'da başlar/biter, B→C taşır. Örn: SQ26 (SIN–FRA–NYC), Emirates (MXP–NYC).</div></div>
+        <div class="f-box"><div class="f-head"><span class="f-title">6. Hak — Hub Aktarma</span><span class="f-pill">So-called · Durak A</span></div><div class="f-route">C1 ─(4.hak)─▶ A ─(3.hak)─▶ C2</div><div class="f-desc">İki yabancı ülke arası KENDİ ülkesi üzerinden. Örn: THY LON–IST–TYO, Copa Panama.</div></div>
+        <div class="f-box"><div class="f-head"><span class="f-title">7. Hak — Bağımsız Dış Hat</span><span class="f-pill">So-called · A Yok!</span></div><div class="f-route">B ◄────────► C (A'ya uğramaz)</div><div class="f-desc">Kendi ülkesiyle bağlantı yok. Çok nadir (May 2026 İsrail–Emirates sadece teklif).</div></div>
+        <div class="f-box"><div class="f-head"><span class="f-title">8. Hak — Ardışık Kabotaj</span><span class="f-pill kab">Kabotaj · Şikago m.7</span></div><div class="f-route">A ──▶ B1 (iç hat) ──▶ B2</div><div class="f-desc">Yabancı ülke içi taşıma, kendi ülkesine bağlı. Örn: Pan Am FRA–Batı Berlin; ana örnek AB.</div></div>
+        <div class="f-box"><div class="f-head"><span class="f-title">9. Hak — Bağımsız Kabotaj</span><span class="f-pill kab">Kabotaj · Varsayımsal</span></div><div class="f-route">B1 ◄──(sadece B içi)──► B2</div><div class="f-desc">Tamamen yabancı ülke sınırları içinde bağımsız iç hat (Alman havayolu Ankara–İzmir).</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>SHY Yönetmelikleri Hızlı Eşleştirme Tablosu (Hafta 10)</h2>
+      <table>
+        <thead><tr><th>Kod</th><th>Konusu</th><th>ICAO Annex / Not</th></tr></thead>
+        <tbody>
+          <tr><td><b>SHY-1</b></td><td>Uçak Pilotu Lisans Yönetmeliği</td><td>Annex 1 (Personel Lisanslama)</td></tr>
+          <tr><td><b>SHY-6A / 6B</b></td><td>Ticari Hava Taşıma İşletmeleri / Genel Uçak İşletme</td><td>İşletme ruhsatı</td></tr>
+          <tr><td><b>SHY-13</b></td><td>Sivil Hava Aracı Kaza Soruşturma</td><td>Annex 13</td></tr>
+          <tr><td><b>SHY-14A</b></td><td>Havaalanı Yapım, İşletim ve Sertifikalandırma</td><td>Annex 14</td></tr>
+          <tr><td><b>SHY-22</b></td><td>Havaalanları Yer Hizmetleri Yönetmeliği</td><td>Yer hizmetleri</td></tr>
+          <tr><td><b>SHY-65.01</b></td><td>Hava Trafik Kontrol Personeli Lisans Yönetmeliği</td><td>Kule hizmeti DHMİ, lisans SHY-65.01!</td></tr>
+          <tr><td><b>SHY-M / 145-01</b></td><td>Sürekli Uçuşa Elverişlilik / Onaylı Bakım Kuruluşları</td><td>Bakım ve uçuşa elverişlilik</td></tr>
+          <tr><td><b>SHY-SMS</b></td><td>Emniyet Yönetim Sistemi (EYS)</td><td>Annex 19</td></tr>
+          <tr><td><b>SHY-Yolcu</b></td><td>Havayolu ile Seyahat Eden Yolcuların Hakları</td><td>Gecikme / iptal hakları</td></tr>
+          <tr><td><b>SHY-GÜVENLİK</b></td><td>Havacılık Güvenliği (22 Mayıs 2026, RG 33261)</td><td>Annex 17 & 9 · İçişleri + UAB ortak!</td></tr>
+          <tr><td><b>SHY-OLAY</b></td><td>Emniyet Olayları (18 Eylül 2026, RG 33374)</td><td>Annex 13 & 19 · <b>SHY 65-02'yi kaldırır!</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- TAB 4: TRAPS & SUMMARY -->
+  <div id="tab-traps" class="section">
+    <div class="card">
+      <h2>Hocanın Slaytlarından "En Çok Yapılan Hatalar" (Birebir Tuzak Listesi!)</h2>
+      <h3>Hafta 9 — Anlaşma Tuzakları</h3>
+      <div class="trap-row"><div class="trap-no">✗ Lahey 1955 = Lahey 1970</div><div class="trap-yes">✓ 1955 Protokolü Varşova'yı değiştirir; 1970 Konvansiyonu uçak kaçırmayı (hijack) düzenler</div></div>
+      <div class="trap-row"><div class="trap-no">✗ Montreal 1971 = Montreal 1999</div><div class="trap-yes">✓ 1971 sabotaj/güvenlik; 1999 taşıyıcı sorumluluğu (bagaj, gecikme, yolcu, kargo)</div></div>
+      <div class="trap-row"><div class="trap-no">✗ Madrid (1926) yürürlükteydi</div><div class="trap-yes">✓ Madrid 1926 HİÇ yürürlüğe girmedi! (Paris girdi/kalktı, Havana Şikago ile kalktı)</div></div>
+      <div class="trap-row"><div class="trap-no">✗ Limit = ödenecek sabit tutar</div><div class="trap-yes">✓ Limit bir ÜST SINIRDIR; gerçek zarar farklı olabilir</div></div>
+
+      <h3>Hafta 10 — Kurum & Kural Tuzakları</h3>
+      <div class="trap-row"><div class="trap-no">✗ SHGM = DHMİ</div><div class="trap-yes">✓ SHGM düzenler/denetler/lisanslar; DHMİ havalimanı ve hava trafiğini işletir</div></div>
+      <div class="trap-row"><div class="trap-no">✗ ICAO Annex doğrudan Türk yasasıdır</div><div class="trap-yes">✓ Ulusal yönetmeliğe dönüştürülerek uygulanır (Annex 17 → SHY-GÜVENLİK)</div></div>
+      <div class="trap-row"><div class="trap-no">✗ Kanun = Yönetmelik = Talimat</div><div class="trap-yes">✓ Kanun çerçeve (2920), Yönetmelik ayrıntı (SHY), Talimat uygulama prosedürü</div></div>
+      <div class="trap-row"><div class="trap-no">✗ Kitaptaki yönetmelik listesi hep güncel</div><div class="trap-yes">✓ Yeni yönetmelik eskini kaldırır: <b>SHY 65-02 → SHY-OLAY</b> (18 Eyl 2026)</div></div>
+
+      <h3>Hafta 11 — Trafik Hakları Tuzakları</h3>
+      <div class="trap-row"><div class="trap-no">✗ Dokuz hak da antlaşmayla tanınmıştır</div><div class="trap-yes">✓ ICAO'ya göre antlaşmayla tanınan İLK 5 HAK; 6–9 "so-called" (sözde)</div></div>
+      <div class="trap-row"><div class="trap-no">✗ 5. hak ile 6. hak aynıdır</div><div class="trap-yes">✓ Durak YABANCI ülkedeyse 5. hak; KENDİ ülkendeyse (hub) 6. hak</div></div>
+      <div class="trap-row"><div class="trap-no">✗ Kabotaj 7. haktır</div><div class="trap-yes">✓ Kabotaj 8. (ardışık) ve 9. (bağımsız) haktır! 7. hak kendi ülkesine uğramadan B–C dış hat</div></div>
+      <div class="trap-row"><div class="trap-no">✗ Hak varsa istediği kadar uçuş serbest</div><div class="trap-yes">✓ Hak çerçevedir; nokta, frekans ve kapasite ikili anlaşmada pazarlık edilir</div></div>
+
+      <h3>Hafta 12 — Veri Okuma Tuzakları</h3>
+      <div class="trap-row"><div class="trap-no">✗ 216,8 mn &lt; 247,1 mn → yolcu düştü</div><div class="trap-yes">✓ 10 aylık (Oca–Eki 2026) ile 12 aylık (2025) toplam asla kıyaslanamaz</div></div>
+      <div class="trap-row"><div class="trap-no">✗ IATA 5,1 mlr vs ACI 9,8 mlr → biri yanlış</div><div class="trap-yes">✓ Çelişmez: IATA havayolu bazında, ACI havalimanı bazında sayar</div></div>
+      <div class="trap-row"><div class="trap-no">✗ THY 571 uçak = Türkiye'nin toplam uçağı</div><div class="trap-yes">✓ 571 tek şirket (THY); sektör toplamı ~800–846 uçak</div></div>
+      <div class="trap-row"><div class="trap-no">✗ Olay raporu +%51 arttı → havacılık güvensiz</div><div class="trap-yes">✓ Rapor artışı ≠ emniyetsizlik; daha güçlü raporlama / EYS kültürü olabilir</div></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const ALL_Q = [{"id": 1, "w": "Hafta 9", "tag": "Anlaşmalar", "quiz": true, "trap": true, "q": "İlk kapsamlı uluslararası havacılık girişimleri arasında yer alıp hiç yürürlüğe girmeyen metin hangisidir?", "opts": ["1926 Madrid Konvansiyonu (İspanya öncülüğü)", "1919 Paris Konvansiyonu (27 devlet imzası)", "1928 Havana Konvansiyonu (ABD öncülüğü)", "1929 Varşova Konvansiyonu (taşıyıcı hukuku)"], "ans": 0, "exp": "Hafta 9 s.10 & Mini Quiz 3: Paris 1919 (11 Tem 1922'de yürürlüğe girdi, sonra kalktı), Havana 1928 (Şikago ile kalktı), Madrid 1926 ise HİÇ yürürlüğe girmedi!"}, {"id": 2, "w": "Hafta 9", "tag": "Kronoloji", "quiz": false, "trap": true, "q": "Uluslararası havacılık hukukunun dönüm noktalarının kronolojik sırası hangi seçenekte doğru verilmiştir?", "opts": ["Paris (1919) → Madrid (1926) → Havana (1928) → Varşova (1929) → Şikago (1944)", "Madrid (1919) → Paris (1926) → Varşova (1928) → Havana (1929) → Şikago (1944)", "Paris (1919) → Varşova (1926) → Madrid (1928) → Şikago (1929) → Havana (1944)", "Havana (1919) → Paris (1926) → Madrid (1928) → Şikago (1929) → Varşova (1944)"], "ans": 0, "exp": "Hafta 9 s.9: Beş durak sırayla Paris (1919), Madrid (1926), Havana (1928), Varşova (1929) ve Şikago (1944)."}, {"id": 3, "w": "Hafta 9", "tag": "Şikago 1944", "quiz": false, "trap": false, "q": "7 Aralık 1944'te imzalanan Şikago Konvansiyonu'nun yürürlüğe girip PICAO'nun resmen ICAO olduğu tarih hangisidir?", "opts": ["4 Nisan 1947 (yeterli onay sağlandıktan sonra)", "30 Ocak 1945 (Transit Anlaşması yürürlüğüyle)", "6 Haziran 1945 (Türkiye'nin kabul tarihiyle)", "13 Şubat 1933 (Varşova yürürlük tarihiyle)"], "ans": 0, "exp": "Hafta 9 s.7: Şikago 7 Aralık 1944'te imzalandı; yeterli onay sonrası 4 Nisan 1947'de yürürlüğe girdi ve geçici PICAO resmen ICAO oldu."}, {"id": 4, "w": "Hafta 9", "tag": "Şikago 1944", "quiz": true, "trap": true, "q": "Şikago'da aynı gün imzalanan Transit Anlaşması 135 taraflıyken Taşımacılık Anlaşması'nın yalnızca 11 tarafta kalması neyi gösterir?", "opts": ["Devletlerin geniş ticari hakları çok taraflı vermekte isteksiz kaldığını", "Taşımacılık Anlaşması'nın yeterli imza toplayamadığı için hiç başlamadığını", "Transit Anlaşması'nın yalnızca beşinci serbestiyi kapsadığı için seçildiğini", "Devletlerin tüm iç hat kabotaj haklarını tek metinde devretmeyi istediğini"], "ans": 0, "exp": "Hafta 9 s.13 & Mini Quiz 3: Transit (1-2. haklar) 135 taraflı; Taşımacılık (1-5. haklar) yalnızca 11 taraflıdır (Türkiye 6 Haz 1945'te kabul etti, 5. serbestiye çekince koydu)."}, {"id": 5, "w": "Hafta 9", "tag": "İkili Anlaşma", "quiz": true, "trap": false, "q": "Şikago Konvansiyonu'nun hemen ardından ikili hava ulaştırma anlaşmalarına yoğun ihtiyaç doğmasının temel nedeni nedir?", "opts": ["Şikago hükümlerinin genel ve çerçeve nitelikte kalıp pazarı düzenlememesi", "Şikago metninin yalnızca Avrupa kıtasındaki devletleri bağlayıcı tutması", "Şikago Konvansiyonu'nun ICAO örgütünü kurmadan yürürlükten kalkması", "Şikago metninin tüm ülkeler arası sefer sayısını beş frekansla sınırlaması"], "ans": 0, "exp": "Hafta 9 s.14 & Mini Quiz 3: Şikago genel çerçeve çizdi, ayrıntılı ticari pazar erişimini (pay, hak, kapasite, frekans, vergi) ikili anlaşmalara bıraktı."}, {"id": 6, "w": "Hafta 9", "tag": "Kavramlar", "quiz": true, "trap": true, "q": "Uluslararası havacılık belgeleri arasında 'protokol' ile 'mutabakat zaptı (MoU)' arasındaki doğru ayrım hangisidir?", "opts": ["Protokol mevcut konvansiyonu değiştirir; MoU otoritelerce anlaşmayı genişletir", "Protokol yalnızca iki otoriteyi bağlar; MoU yeni çok taraflı konvansiyon kurar", "Protokol yürürlükten kalkmış metindir; MoU yalnızca kargo tarifesini düzenler", "Protokol ile MoU hukuken özdeş olup daima aynı devlet kurumlarınca imzalanır"], "ans": 0, "exp": "Hafta 9 s.6 & Mini Quiz 1: Protokol tek başına yaşamaz, mevcut konvansiyonu değiştirir/tamamlar (Lahey 1955, Montreal 2014). MoU ise iki devletin otoritelerince (örn. SHGM–CAAC) uygulamayı genişletir."}, {"id": 7, "w": "Hafta 9", "tag": "İkili Anlaşma", "quiz": true, "trap": false, "q": "Kitaba göre aşağıdakilerden hangisi ikili hava ulaştırma anlaşmalarında (ASA) belirlenen konulardan biri DEĞİLDİR?", "opts": ["Ulusal pilot lisans sınavı soruları ve eğitim müfredatı", "Trafik haklarının karşılıklı tanınması ve belirlenen havayolları", "Yolcu-yük taşıma kapasitesi paylaşımı ve haftalık frekanslar", "Havayollarının alacağı pay ile vergi ve harç yükümlülükleri"], "ans": 0, "exp": "Hafta 9 s.16 & Mini Quiz 1: İkili anlaşmalar pay, trafik hakları, kapasite, frekans, vergi/harç, designated havayolu, tarife ve anlaşmazlık çözümünü düzenler; pilot sınavını değil."}, {"id": 8, "w": "Hafta 9", "tag": "Bermuda", "quiz": true, "trap": false, "q": "1946'da ilk ikili hava hizmetleri anlaşması olarak imzalanan Bermuda Anlaşması hangi iki devlet arasındadır ve Bermuda II ne zaman sona ermiştir?", "opts": ["ABD–İngiltere arasındadır; Bermuda II 30 Mart 2008'de AB–ABD Açık Gökyüzü ile bitti", "ABD–Fransa arasındadır; Bermuda II 30 Nisan 2007'de Şikago Protokolü ile bitti", "İngiltere–Almanya arasındadır; Bermuda II 1995 revizyonuyla doğrudan sona erdi", "ABD–Japonya arasındadır; Bermuda II 2003 Montreal Konvansiyonu ile sona erdi"], "ans": 0, "exp": "Hafta 9 s.18, 21 & Mini Quiz 1: Bermuda (1946) ve Bermuda II (23 Tem 1977) UK–ABD arasındadır. AB–ABD Açık Gökyüzü 30 Nis 2007'de imzalandı, 30 Mar 2008'de yürürlüğe girerek Bermuda II'yi bitirdi."}, {"id": 9, "w": "Hafta 9", "tag": "Türkiye Vakası", "quiz": true, "trap": false, "q": "Mayıs 2025'te SHGM ile CAAC arasında imzalanan Türkiye–Çin Mutabakatı ile Türk havayollarının haftalık yolcu frekansı nasıl değişti?", "opts": ["21 frekanstan 49 frekansa çıktı; Çengdu, Şian ve Urumçi eklendi", "5 frekanstan 10 frekansa çıktı; yalnızca kargo hatlarına izin verildi", "14 frekanstan 28 frekansa çıktı; Çin iç hatlarında kabotaj açıldı", "49 frekanstan 21 frekansa indi; yalnızca Pekin ve Şanghay kaldı"], "ans": 0, "exp": "Hafta 9 s.23 & Mini Quiz 1: 14 Mayıs 2025 Pekin mutabakatı (SHGM–CAAC) ile haftalık yolcu frekansı 21 → 49'a yükseldi (yaklaşık 15 yıl sonra ilk artış) ve Çengdu, Şian, Urumçi eklendi."}, {"id": 10, "w": "Hafta 9", "tag": "Türkiye Vakası", "quiz": false, "trap": false, "q": "Ağustos 2026 Türkiye–Filipinler (SHGM–DOTr) mutabakatına ilişkin aşağıdaki bilgilerden hangisi DOĞRUDUR?", "opts": ["İstanbul–Manila haftada 14 sefer, diğer noktalar sınırsız, kabotaj hakkı yok", "İstanbul–Manila haftada 5 yolcu + 5 kargo seferi, iç hat kabotajı serbest", "Manila dahil tüm noktalar haftada 49 seferle sınırlı, kod paylaşımı yasak", "Yalnızca kargo seferleri 14'e çıkarıldı, ortak uç nokta uygulaması kaldırıldı"], "ans": 0, "exp": "Hafta 9 s.25: 13 Ağustos 2026 SHGM–DOTr mutabakatı: Manila 14/hafta, diğer noktalar sınırsız frekans, ortak uç nokta (co-terminalization) var, kabotaj hakkı YOK! (5+5 olan Solomon Adaları 2019'dur.)"}, {"id": 11, "w": "Hafta 9", "tag": "Tuzak!", "quiz": true, "trap": true, "q": "Öğrencilerin en sık karıştırdığı 'Montreal 1971' ile 'Montreal 1999' konvansiyonları arasındaki temel fark nedir?", "opts": ["Montreal 1971 sabotaj/güvenlik eylemlerini, Montreal 1999 taşıyıcı sorumluluğunu düzenler", "Montreal 1971 bagaj tazminatını, Montreal 1999 uçak kaçırma suçlarını düzenler", "Montreal 1971 kuraldışı yolcu yargısını, Montreal 1999 ikili frekansları düzenler", "Montreal 1971 ile Montreal 1999 aynı sorumluluk metninin iki farklı çevirisidir"], "ans": 0, "exp": "Hafta 9 s.31, 43 & Mini Quiz 2: Montreal 1971 = sivil havacılık güvenliğine karşı hukuka aykırı eylemler (sabotaj). Montreal 1999 (2003 yürürlük, 139 taraf) = Varşova sistemini modernize eden taşıyıcı sorumluluğu (bagaj, gecikme, yolcu, kargo)."}, {"id": 12, "w": "Hafta 9", "tag": "Tuzak!", "quiz": false, "trap": true, "q": "'Lahey 1955' ile 'Lahey 1970' metinlerinin doğru eşleştirilmesi hangi seçenekte verilmiştir?", "opts": ["Lahey 1955 Varşova'yı değiştiren protokoldür; Lahey 1970 uçak kaçırmayı düzenler", "Lahey 1955 uçak kaçırmayı düzenler; Lahey 1970 Şikago'yu değiştiren protokoldür", "Lahey 1955 siber saldırıları kapsar; Lahey 1970 kuraldışı yolcuyu düzenler", "Lahey 1955 bagaj limitlerini günceller; Lahey 1970 kabotaj yasağını kaldırır"], "ans": 0, "exp": "Hafta 9 s.30, 34, 43 ('En Çok Yapılan Hatalar'): Lahey Protokolü (1955, yürürlük 1963) Varşova 1929'u değiştirir. Lahey Konvansiyonu (16 Ara 1970) ise uçağın hukuka aykırı ele geçirilmesini (hijack/kaçırma) düzenler!"}, {"id": 13, "w": "Hafta 9", "tag": "Montreal Limitleri", "quiz": false, "trap": true, "q": "28 Aralık 2024 itibarıyla güncellenen Montreal Konvansiyonu (1999) sorumluluk üst sınırlarından hangisi YANLIŞ verilmiştir?", "opts": ["Kayıp/hasarlı bagaj üst sınırı: 6.303 SDR (yaklaşık 8.400 ABD doları)", "Ölüm veya bedensel yaralanma üst sınırı: 151.880 SDR (yaklaşık 202.500 $)", "Yolcu gecikmesi üst sınırı: 6.303 SDR (yaklaşık 8.400 ABD doları)", "Kargo zararları üst sınırı: kilogram başına 26 SDR (yaklaşık 35 $)"], "ans": 0, "exp": "Hafta 9 s.32: 28 Aralık 2024 güncel limitleri: Ölüm/yaralanma 151.880 SDR, Gecikme 6.303 SDR, BAGAJ 1.519 SDR (≈2.000 $), Kargo 26 SDR/kg! Ayrıca limit = üst sınırdır, her zaman ödenecek sabit tutar değildir."}, {"id": 14, "w": "Hafta 9", "tag": "Güvenlik", "quiz": true, "trap": false, "q": "Uçuş sırasında mürettebata saldıran kuraldışı (unruly) yolcu durumunda Tokyo 1963'ü değiştirip yargı yetkisini genişleten metin hangisidir?", "opts": ["Montreal Protokolü (2014)", "Pekin Konvansiyonu (2010)", "Varşova Konvansiyonu (1929)", "Lahey Konvansiyonu (1970)"], "ans": 0, "exp": "Hafta 9 s.34 & Mini Quiz 2: Tokyo 1963 uçak içi suçları düzenler; Montreal Protokolü 2014 (42 taraf) Tokyo 1963'ü değiştirerek kuraldışı yolcuda yargı yetkisini genişletir. Pekin 2010 ise 1971 sabotaj metnini modernize eder ve siber saldırıları ekler."}, {"id": 15, "w": "Hafta 9", "tag": "Güvenlik Kronolojisi", "quiz": false, "trap": true, "q": "Havacılık güvenliği anlaşmalarının kronolojik sırası ve konularının doğru eşleşmesi hangisidir?", "opts": ["Tokyo 1963 (uçak içi suç) → Lahey 1970 (kaçırma) → Montreal 1971 (sabotaj) → Pekin 2010 (siber)", "Lahey 1963 (sabotaj) → Tokyo 1970 (kaçırma) → Pekin 1971 (uçak içi) → Montreal 2010 (siber)", "Tokyo 1963 (kaçırma) → Montreal 1970 (uçak içi) → Lahey 1971 (sabotaj) → Pekin 2014 (kuraldışı)", "Montreal 1963 (sabotaj) → Lahey 1970 (uçak içi) → Tokyo 1971 (kaçırma) → Pekin 2010 (bagaj)"], "ans": 0, "exp": "Hafta 9 s.34–35: 1963 Tokyo (uçak içi suçlar) → 1970 Lahey (kaçırma/hijack) → 1971 Montreal (sabotaj) → 2010 Pekin (1971'i modernize + siber saldırılar) → 2014 Montreal Protokolü (Tokyo'yu değiştirir, kuraldışı yolcu)."}, {"id": 16, "w": "Hafta 10", "tag": "Hukuk Merdiveni", "quiz": true, "trap": true, "q": "Türkiye'de ulusal sivil havacılık mevzuatının üç katmanlı merdiveni yukarıdan aşağıya doğru hangi sırada yer alır?", "opts": ["Kanun (çerçeve) → Yönetmelik (SHY ayrıntı) → Talimat (uygulama prosedürü)", "Talimat (en üst çerçeve) → Kanun (ayrıntı) → Yönetmelik (uygulama detayı)", "Yönetmelik (çerçeve) → Kanun (prosedür) → ICAO Annex (doğrudan yasa)", "Genelge (çerçeve) → Talimat (SHY ayrıntı) → Kanun (uygulama kuralı)"], "ans": 0, "exp": "Hafta 10 s.7, 37 & Mini Quiz 1: 1. Kanun (ilke ve kapsam çerçevesi), 2. Yönetmelik (kanun ışığında alanı ayrıntılandırır), 3. Talimat (uygulama ilke ve prosedürleri; genelge/direktiflerle desteklenir)."}, {"id": 17, "w": "Hafta 10", "tag": "2920 s. Kanun", "quiz": true, "trap": false, "q": "Türk sivil havacılığının temel çerçeve yasası olan 2920 sayılı Türk Sivil Havacılık Kanunu hangi tarihte kabul edilmiştir?", "opts": ["14 Ekim 1983 (14.10.1983)", "7 Aralık 1944 (07.12.1944)", "4 Nisan 1947 (04.04.1947)", "18 Eylül 2026 (18.09.2026)"], "ans": 0, "exp": "Hafta 10 s.8, Mini Quiz 1 & Kahoot S.1: 2920 sayılı Türk Sivil Havacılık Kanunu 14.10.1983 tarihinde kabul edilmiştir."}, {"id": 18, "w": "Hafta 10", "tag": "SHY Yönetmelikler", "quiz": false, "trap": true, "q": "Aşağıdaki SHY yönetmelik kodu ve konu eşleştirmelerinden hangisi YANLIŞTIR?", "opts": ["SHY-14A: Sivil hava aracı kazalarının soruşturulması ve raporlanması", "SHY-1: Uçak pilotu lisans şartları ve yetkilendirme esasları", "SHY-6A: Ticari hava taşıma işletmelerinin kuruluş ve işletim kuralları", "SHY-145-01: Onaylı hava aracı bakım kuruluşlarının yetkilendirilmesi"], "ans": 0, "exp": "Hafta 10 s.9–10: SHY-14A = Havaalanı Yapım, İşletim ve Sertifikalandırma! Kaza Soruşturma Yönetmeliği ise SHY-13'tür (ICAO Annex 13 ile kod paralel gider: Annex 1→SHY-1, Annex 13→SHY-13, Annex 14→SHY-14A!)."}, {"id": 19, "w": "Hafta 10", "tag": "SHY Yönetmelikler", "quiz": false, "trap": false, "q": "Yer hizmetleri kuruluşları, sürekli uçuşa elverişlilik ve hava trafik kontrolör lisansı sırasıyla hangi yönetmeliklerle düzenlenir?", "opts": ["SHY-22 (yer hizmetleri) · SHY-M (uçuşa elverişlilik) · SHY-65.01 (ATC lisans)", "SHY-6B (yer hizmetleri) · SHY-13 (uçuşa elverişlilik) · SHY-1 (ATC lisans)", "SHY-14A (yer hizmetleri) · SHY-SMS (uçuşa elverişlilik) · SHY-22 (ATC lisans)", "SHY-Yolcu (yer hizmetleri) · SHY-145-01 (uçuşa elverişlilik) · SHY-6A (ATC lisans)"], "ans": 0, "exp": "Hafta 10 s.9, 39: SHY-22 = Yer Hizmetleri, SHY-M = Sürekli Uçuşa Elverişlilik, SHY-65.01 = Hava Trafik Kontrol Personeli Lisans Yönetmeliği."}, {"id": 20, "w": "Hafta 10", "tag": "SHY-GÜVENLİK", "quiz": true, "trap": false, "q": "22 Mayıs 2026 tarihli Resmî Gazete'de yayımlanan SHY-GÜVENLİK yönetmeliği hakkında hangi ifade DOĞRUDUR?", "opts": ["İçişleri ile Ulaştırma ve Altyapı Bakanlıklarınca yayımlandı; ICAO Annex 17'ye dayanır", "Yalnızca DHMİ tarafından yayımlandı; ICAO Annex 14 havaalanı tasarımına dayanır", "18 Eylül 2026'da yayımlandı; yalnızca uçuş gecikmelerindeki yolcu haklarını düzenler", "ICAO Annex 17'yi doğrudan Türk kanunu sayarak 2920 sayılı Kanunu yürürlükten kaldırdı"], "ans": 0, "exp": "Hafta 10 s.11–12, Mini Quiz 2 & Kahoot S.6,9: SHY-GÜVENLİK 22 Mayıs 2026 (RG 33261), İçişleri + Ulaştırma ve Altyapı Bakanlığı, dayanak: 2920 m.40 + ICAO Annex 17 (security) ve Annex 9 + ECAC Doc.30 Part II."}, {"id": 21, "w": "Hafta 10", "tag": "SHY-OLAY", "quiz": true, "trap": true, "q": "18 Eylül 2026 tarihli SHY-OLAY yönetmeliğinde bildirim, risk değerlendirmesi, ön rapor ve nihai iç rapor süreleri sırasıyla nasıldır?", "opts": ["72 saat bildirim · 14 gün risk değerlendirmesi · 30 gün ön rapor · 90 gün nihai rapor", "24 saat bildirim · 7 gün risk değerlendirmesi · 14 gün ön rapor · 60 gün nihai rapor", "72 gün bildirim · 30 gün risk değerlendirmesi · 60 gün ön rapor · 180 gün nihai rapor", "7 gün bildirim · 15 gün risk değerlendirmesi · 45 gün ön rapor · 120 gün nihai rapor"], "ans": 0, "exp": "Hafta 10 s.13, Mini Quiz 2 & Kahoot S.7: SHY-OLAY (18 Eylül 2026, RG 33374, Annex 13 & 19 + AB 376/2014): 72 saat bildirim, 14 gün risk değerlendirmesi, 30 gün SHGM ön rapor, 90 gün nihai iç rapor. Gönüllü bildirimde kimlik korunur!"}, {"id": 22, "w": "Hafta 10", "tag": "SHY-OLAY", "quiz": true, "trap": true, "q": "18 Eylül 2026'da yayımlanan SHY-OLAY yönetmeliği aşağıdakilerden hangi eski yönetmeliği yürürlükten kaldırmıştır?", "opts": ["SHY 65-02 yönetmeliğini yürürlükten kaldırdı", "SHY-6A ticari işletme yönetmeliğini kaldırdı", "SHY-1 pilot lisanslama yönetmeliğini kaldırdı", "SHY-SMS emniyet yönetim yönetmeliğini kaldırdı"], "ans": 0, "exp": "Hafta 10 Mini Quiz 2 S.4 & s.37 ('En Çok Yapılan Hatalar'): Yeni SHY-OLAY, eski SHY 65-02 yönetmeliğini yürürlükten kaldırır!"}, {"id": 23, "w": "Hafta 10", "tag": "Tuzak!", "quiz": true, "trap": true, "q": "ICAO Annex standartlarının Türkiye'deki hukuki geçerliliği konusunda hangi ifade DOĞRUDUR?", "opts": ["Doğrudan Türk kanunu olmaz; ulusal yönetmeliğe dönüştürülerek uygulanır", "İmzalandığı gün Resmî Gazete'ye gerek kalmadan doğrudan Türk kanunu olur", "Yalnızca DHMİ tarafından işletilen devlet havalimanlarında bağlayıcı sayılır", "Yalnızca yabancı bayraklı havayollarının Türk hava sahasındaki uçuşunu bağlar"], "ans": 0, "exp": "Hafta 10 s.30, 37 & Mini Quiz 2 S.3: 'ICAO annexi Türkiye'de doğrudan kanun olarak uygulanır' → YANLIŞ! Ulusal yönetmeliğe (örn. Annex 17 → SHY-GÜVENLİK) dönüştürülerek uygulanır."}, {"id": 24, "w": "Hafta 10", "tag": "SHGM vs DHMİ", "quiz": true, "trap": true, "q": "Türkiye'deki 'düzenleyen–işleten' ayrımında SHGM ile DHMİ'nin rolleri hangi seçenekte doğru verilmiştir?", "opts": ["SHGM düzenler, denetler ve belgelendirir; DHMİ havalimanı ve hava trafiğini işletir", "DHMİ yönetmelik yazar ve lisans verir; SHGM kule ve havalimanlarını işletir", "SHGM yalnızca uçak üretir ve bilet satar; DHMİ uluslararası anlaşma imzalar", "Her iki kurum da eş zamanlı olarak hem kule işletir hem de pilot lisansı düzenler"], "ans": 0, "exp": "Hafta 10 s.24, 37 & Kahoot S.10: Altın benzetme — 'SHGM bir sınav kurulu (düzenler, denetler, belgelendirir, ikili MoU imzalar), DHMİ bir okul gibidir (havalimanı ve ATC işletir, SHGM kurallarına uyar).'"}, {"id": 25, "w": "Hafta 10", "tag": "SHGM vs DHMİ", "quiz": true, "trap": false, "q": "Havalimanı kulesinde hava trafik kontrol hizmeti verilmesi ile kontrolör lisans yönetmeliği hangi eşleşmeye uyar?", "opts": ["Kule hizmetini DHMİ yürütür; kontrolör lisansı SHGM / SHY-65.01 ile düzenlenir", "Hem kule hizmetini hem kontrolör lisans yönetmeliğini yalnızca DHMİ yürütür", "Kule hizmetini SHGM yürütür; kontrolör lisansı doğrudan IATA tarafından verilir", "Hem kule hizmeti hem kontrolör lisansı doğrudan ICAO tarafından işletilir"], "ans": 0, "exp": "Hafta 10 s.34 Mini Quiz 3 S.1 & s.39: Kule/ATC hizmeti → DHMİ; kontrolör lisansı yönetmeliği → SHGM (SHY-65.01)."}, {"id": 26, "w": "Hafta 10", "tag": "SHGM Tarihçe", "quiz": false, "trap": false, "q": "SHGM'nin kurumsal tarihçesindeki 1954, 1987, 2018 ve 2024 dönüm noktalarının doğru özeti hangisidir?", "opts": ["1954 Sivil Havacılık Dairesi → 1987 SHGM → 2018 CBK No.4 → 2024 ICAO USAP-CMA 'ileri'", "1954 DHMİ KİT → 1987 ICAO üyeliği → 2018 2920 Kanun → 2024 EUROCONTROL üyeliği", "1954 SHGM kuruluşu → 1987 ECAC kurucu → 2018 SHY-OLAY → 2024 Transit Anlaşması", "1954 Ulaştırma Bakanlığı → 1987 SHY-1 → 2018 PICAO geçişi → 2024 CORSIA zorunluluğu"], "ans": 0, "exp": "Hafta 10 s.19: 1954 Sivil Havacılık Dairesi Bşk. → 1983 2920 s. Kanun → 1987 SHGM yeniden yapılanma → 2018 CBK No.4 → 2024 ICAO USAP-CMA 'ileri' seviye!"}, {"id": 27, "w": "Hafta 10", "tag": "DHMİ", "quiz": true, "trap": false, "q": "DHMİ'nin tarihçesi, statüsü ve üye olduğu uluslararası örgütler hakkında hangisi DOĞRUDUR?", "opts": ["1933'ten beri hizmet verir; 1984'te KİT statüsü aldı; ICAO, EUROCONTROL ve ACI üyesidir", "1983'te 2920 sayılı Kanunla kuruldu; yalnızca IATA ve ICAO'ya üyedir", "1954'te daire başkanlığı olarak kuruldu; 2018'de özel havayolu şirketi oldu", "1987'de SHGM bünyesinde açıldı; uluslararası hiçbir havacılık örgütüne üye değildir"], "ans": 0, "exp": "Hafta 10 s.22 & Kahoot S.5: DHMİ 1933'ten beri hizmet verir, 1984'te (233 sayılı KHK ile) KİT statüsü aldı; üye olduğu örgütler ICAO, EUROCONTROL ve ACI'dır."}, {"id": 28, "w": "Hafta 10", "tag": "Uluslararası Bağ", "quiz": false, "trap": true, "q": "Türkiye'nin uluslararası havacılık örgütleriyle kurumsal bağlarına dair doğru eşleşme hangisidir?", "opts": ["ICAO (6 Haz 1945 kabul) · ECAC (1955 kurucu üye) · EUROCONTROL (1 Mart 1989 üye)", "ICAO (1955 kurucu üye) · ECAC (1989 üye) · EUROCONTROL (6 Haz 1945 kabul)", "ICAO (1983 kabul) · ECAC (1944 kurucu üye) · EUROCONTROL (2003 üye)", "ICAO (1947 gözlemci) · ECAC (1989 üye) · EUROCONTROL (1955 kurucu üye)"], "ans": 0, "exp": "Hafta 10 s.29: Şikago Transit/Taşımacılık kabulü 6 Haziran 1945; ECAC kurucu üyesi (1955); EUROCONTROL üyesi (1 Mart 1989'dan beri). Temasta ulusal otorite SHGM'dir."}, {"id": 29, "w": "Hafta 10", "tag": "SHGM Şapkaları", "quiz": true, "trap": false, "q": "Türk havayollarının Çin'e sefer sayısını artıran mutabakatı imzalayan ve Ulaştırma ve Altyapı Bakanlığı'na bağlı yetkili kurum hangisidir?", "opts": ["SHGM (temsilci şapkasıyla ikili mutabakatları imzalar)", "DHMİ (havalimanı işletmecisi sıfatıyla mutabakatları imzalar)", "IATA (küresel havayolu birliği sıfatıyla devlet adına imzalar)", "ACI (havalimanları konseyi sıfatıyla ikili frekansları belirler)"], "ans": 0, "exp": "Hafta 10 s.20, Mini Quiz 3 S.2 & Kahoot S.4: SHGM'nin üç şapkası = Düzenleyici (SHY-OLAY), Denetleyici (lisans/sertifika), Temsilci (SHGM–CAAC 2025, SHGM–DOTr 2026). Bağlı olduğu bakanlık: Ulaştırma ve Altyapı Bakanlığı."}, {"id": 30, "w": "Hafta 10", "tag": "Vaka Analizi", "quiz": false, "trap": false, "q": "Vardiya bitiminde bagaj aracının uçak kanadına hafifçe çarptığını gören yer hizmetleri çalışanı SHY-OLAY'a göre ne yapmalıdır?", "opts": ["Hasar küçük görünse bile emniyet olayı olarak en geç 72 saat içinde bildirmelidir", "Hasar küçük olduğu için 30 günlük aylık rapor dönemini bekleyip sonra iletmelidir", "Sadece uçak seferi iptal edilirse 14 gün içinde DHMİ kulesine sözlü bilgi vermelidir", "Gönüllü bildirimde kimliği açıklanacağı için durumu yalnızca vardiya amirine saklamalıdır"], "ans": 0, "exp": "Hafta 10 s.13–14 Senaryo Analizi: Küçük görünse de uçak kanadına çarpma emniyet olayıdır; SHY-OLAY'a göre 72 saat içinde bildirilir ve gönüllü bildirimde kimlik korunur."}, {"id": 31, "w": "Hafta 11", "tag": "Temel Ayrım", "quiz": false, "trap": true, "q": "Hava trafik haklarında 'transit haklar' ile 'ticari haklar'ı birbirinden ayıran temel ölçüt hangisidir?", "opts": ["Yolcu, yük veya posta alınıp indirilip indirilmemesi (1–2 transit, 3–9 ticari)", "Uçuşun gece mi gündüz mü yapıldığı ve kullanılan uçak gövde tipi", "Havayolunun devlet mülkiyetinde mi özel sektörde mi faaliyet gösterdiği", "Uçuşun tek koridorlu dar gövdeyle mi çift koridorlu geniş gövdeyle mi yapıldığı"], "ans": 0, "exp": "Hafta 11 s.8: 1. ve 2. hak transit (yolcu/yük/posta alınıp indirilmez); 3–9. haklar ticari haklardır."}, {"id": 32, "w": "Hafta 11", "tag": "ICAO Kuralı", "quiz": true, "trap": true, "q": "ICAO'nun resmî sınıflandırmasına göre uluslararası antlaşmayla tanınan haklar hangileridir ve kalanlara ne ad verilir?", "opts": ["İlk 5 hak (1–5) antlaşmayla tanınmıştır; 6–9 arası 'so-called' (sözde) özgürlüklerdir", "Dokuz hakkın tamamı (1–9) Şikago Konvansiyonu ile tüm devletlerce tanınmıştır", "Yalnızca 1–2. haklar antlaşmayla tanınmıştır; 3–9 arası hiçbir anlaşmada yoktur", "Yalnızca 6–9. haklar antlaşmayla tanınmıştır; ilk 5 hak uygulamada kendiliğinden doğmuştur"], "ans": 0, "exp": "Hafta 11 s.10, 42 & Mini Quiz 2 S.4: Kitaba göre toplam 9 hak vardır ama ICAO'ya göre antlaşmayla tanınan ilk 5'tir (1–2 Transit, 1–5 Taşımacılık); 6–9 'so-called' (sözde) özgürlüklerdir."}, {"id": 33, "w": "Hafta 11", "tag": "1. ve 2. Hak", "quiz": true, "trap": false, "q": "Bir Türk uçağının Almanya'ya inmeden üzerinden geçerek Fransa'ya uçması ile yalnızca yakıt ikmali için Almanya'ya inmesi sırasıyla hangi haklardır?", "opts": ["Üstten inmeden geçiş 1. hak; yalnızca yakıt/arıza için teknik iniş 2. haktır", "Üstten inmeden geçiş 2. hak; yalnızca yakıt/arıza için teknik iniş 1. haktır", "Üstten inmeden geçiş 3. hak; yalnızca yakıt/arıza için teknik iniş 4. haktır", "Üstten inmeden geçiş 1. hak; yakıt için iniş ise 5. ticari devam hakkıdır"], "ans": 0, "exp": "Hafta 11 s.13 & Mini Quiz 1 S.1–2: 1. hak = inmeden üstten geçiş; 2. hak = ticari olmayan teknik iniş (yakıt, arıza). İkisinde de yolcu/yük alınıp indirilmez."}, {"id": 34, "w": "Hafta 11", "tag": "3. ve 4. Hak", "quiz": true, "trap": true, "q": "Bir Türk havayolunun İstanbul'dan aldığı yolcuyu Tokyo'da indirmesi ve dönüşte Tokyo'dan yolcu alıp İstanbul'a getirmesi sırasıyla hangi haklardır?", "opts": ["İstanbul→Tokyo bırakma (outbound) 3. hak; Tokyo→İstanbul alma (inbound) 4. haktır", "İstanbul→Tokyo bırakma 4. hak; Tokyo→İstanbul geri getirme 3. haktır", "İstanbul→Tokyo 5. hak; Tokyo→İstanbul dönüş bacağı ise 6. haktır", "Her iki yön de tek bir 3. hak kapsamında değerlendirilip 4. hak gerektirmez"], "ans": 0, "exp": "Hafta 11 s.14, 42 & Mini Quiz 1 S.3–4: 3. hak = kendi ülkenden (A) alıp hak veren ülkede (B) bırakma; 4. hak = B'den alıp A'ya getirme. İkisi gidiş-dönüş çiftidir."}, {"id": 35, "w": "Hafta 11", "tag": "5. Hak", "quiz": true, "trap": false, "q": "Singapore Airlines'ın Singapur–Frankfurt–New York (SQ 26) veya Emirates'in Dubai–Milano–New York hattında ara yabancı şehirden (Frankfurt/Milano) yolcu alması hangi haktır?", "opts": ["5. hak (sefer kendi ülkesinde başlar/biter, iki yabancı ülke arası yolcu taşır)", "6. hak (havayolu kendi ana aktarma merkezi üzerinden iki yabancı ülkeyi bağlar)", "7. hak (sefer havayolunun kendi ülkesine hiçbir bacakta bağlanmadan yürür)", "8. hak (hak veren ülkenin sınırları içindeki iki şehir arasında yolcu taşır)"], "ans": 0, "exp": "Hafta 11 s.19, 24 & Mini Quiz 2 S.1: Sefer A'da başlar/biter ama durak YABANCI ülke B'dedir (B→C yolcu alır) = 5. hak! Örnekler: SQ26 (SIN-FRA-NYC), Emirates (MXP-NYC), Ethiopian (Stockholm-Oslo)."}, {"id": 36, "w": "Hafta 11", "tag": "6. Hak", "quiz": true, "trap": true, "q": "Bir Türk havayolunun Londra'dan yolcu alıp İstanbul aktarmasıyla Tokyo'ya taşıması (veya Copa Airlines'ın Panama hub'ı) hangi hak mantığıyla açıklanır?", "opts": ["6. hak (4. hak + 3. hak birleşimiyle kendi ülkesi üzerinden aktarma modeli)", "5. hak (üçüncü bir yabancı ülkede duraklayıp oradan devam yolcusu alma)", "7. hak (kendi ülkesine hiç uğramadan Londra ile Tokyo arasında direkt uçma)", "9. hak (hak veren ülkenin iç hatlarında tamamen bağımsız sefer düzenleme)"], "ans": 0, "exp": "Hafta 11 s.20–21, 23 & Mini Quiz 2 S.2: Londra→İstanbul (4. hak) + İstanbul→Tokyo (3. hak) = bütün yolculuk 6. hak! Altın kural: Durak YABANCI ülkedeyse 5. hak, KENDİ ülkendeyse 6. hak!"}, {"id": 37, "w": "Hafta 11", "tag": "5. vs 6. Hak Tuzak", "quiz": false, "trap": true, "q": "5. hak ile 6. hak karşılaştırıldığında aşağıdaki ifadelerden hangisi DOĞRUDUR?", "opts": ["5. hakta durak yabancı ülke (B), 6. hakta aktarma havayolunun kendi ülkesidir (A)", "5. hak ICAO anlaşmalarında yer almazken 6. hak Şikago metninde açıkça yazılıdır", "5. hakta sefer kendi ülkesine hiç uğramazken 6. hakta yalnız teknik iniş yapılır", "5. hak yalnızca iç hat kabotajını, 6. hak ise yalnızca kargo taşımalarını kapsar"], "ans": 0, "exp": "Hafta 11 s.21 ('5. Hak ile 6. Hak: Fark Nerede?'): Durak yabancı ülkedeyse (B) = 5. hak (antlaşmayla tanınan ilk 5 içinde); durak kendi ülkesindeyse (A) = 6. hak (anlaşmalarda bu haliyle yok)."}, {"id": 38, "w": "Hafta 11", "tag": "7. Hak", "quiz": true, "trap": false, "q": "Bir havayolunun kendi ülkesine hiç uğramadan ve kendi ülkesiyle bağlantı kurmadan iki yabancı ülke (B ile C) arasında yolcu taşıması hangi haktır?", "opts": ["7. hak (çok nadir verilen en geniş dış hat ticari haklarından biridir)", "5. hak (seferin kendi ülkesinden başlayıp üçüncü ülkeye devam etmesidir)", "6. hak (kendi hub merkezi üzerinden iki yabancı ülkeyi aktarmalı bağlamasıdır)", "8. hak (hak veren yabancı ülkenin iç hatlarında ardışık kabotaj yapmasıdır)"], "ans": 0, "exp": "Hafta 11 s.22 & Mini Quiz 2 S.3: Kendi ülkesi (A) seferin HİÇBİR yerinde yoksa = 7. hak! Çok nadir onaylanır (Mayıs 2026 İsrail–Emirates sadece teklif, hak değil)."}, {"id": 39, "w": "Hafta 11", "tag": "8. ve 9. Hak Kabotaj", "quiz": true, "trap": true, "q": "Alman bir havayolunun Ankara–İzmir iç hat yolcusu taşıması hangi hak grubuna girer ve 8. ile 9. hak arasındaki fark nedir?", "opts": ["Kabotajdır (8–9. hak); 8. hak kendi ülkesine bağlı ardışık, 9. hak bağımsız iç hattır", "Kabotajdır (7–8. hak); 7. hak ardışık iç hat, 8. hak ise bağımsız dış hat seferidir", "Ticari aktarmadır (5–6. hak); 5. hak iç hat bırakma, 6. hak iç hat alma iznidir", "Transit haktır (1–2. hak); 8. hak yakıt molası, 9. hak ise kargo boşaltma iznidir"], "ans": 0, "exp": "Hafta 11 s.28–29, 42 & Mini Quiz 3 S.1,4: Kabotaj 7. hak DEĞİL, 8. ve 9. haktır! 8. hak = Ardışık kabotaj (kendi ülkesine bağlı, örn. Pan Am Frankfurt–Batı Berlin, AB); 9. hak = Bağımsız kabotaj (tamamen hak veren ülke sınırları içinde, varsayımsal)."}, {"id": 40, "w": "Hafta 11", "tag": "Şikago m.7", "quiz": true, "trap": false, "q": "Şikago Konvansiyonu'nun 7. maddesi ve Avrupa dışında 8. hak uygulamalarıyla ilgili doğru bilgi hangisidir?", "opts": ["Madde 7 devlete iç hattını yabancıya kapatma hakkı verir; 8. hak ana örneği AB'dir", "Madde 7 tüm üye devletleri iç hatlarını yabancı havayollarına açmaya zorunlu kılar", "Madde 7 havalimanı slot dağıtımı ve yakıt vergisi muafiyetlerini tek tek düzenler", "Madde 7 yalnızca pilot lisanslarını düzenler; 8. hak ana örneği Türkiye–ABD'dir"], "ans": 0, "exp": "Hafta 11 s.28 & Mini Quiz 3 S.2–3: Şikago m.7 = devlet yabancı havayollarına kendi iç hattını (kabotajı) yasaklayabilir. 8. haklar Avrupa dışında nadirdir; ana örnek Avrupa Birliği'dir."}, {"id": 41, "w": "Hafta 11", "tag": "5. Hak Vakası", "quiz": false, "trap": false, "q": "Emirates'in Milano üzerinden New York/Lima (5. hak) tartışmasında İtalyan havayolları ile yolcuların çıkar dengesi nasıl ayrışır?", "opts": ["Yerli havayolları kendi pazarına rakip geldiği için itiraz eder; yolcu seçenek/fiyat kazanır", "Yerli havayolları daha fazla yolcu kazanmak için destekler; yolcu bilet fiyatı artar diye karşı çıkar", "Hak veren devlet yalnızca ICAO onayıyla karar verir; İtalya hükümetinin yetkisi yoktur", "5. hak yalnız kargo uçuşlarını kapsadığı için yolcu pazarına hiçbir etkisi bulunmaz"], "ans": 0, "exp": "Hafta 11 s.24–25: 5. hak İtalya'nın pazarına güçlü rakip getirir (yerli havayolları itiraz eder), yolcu ise daha çok seçenek ve düşük fiyat kazanır; devlet ikisi arasında denge kurar."}, {"id": 42, "w": "Hafta 11", "tag": "Türkiye Verisi", "quiz": false, "trap": false, "q": "Türkiye'nin hava ulaştırma anlaşması ağı ve ICAN 2024 müzakerelerine dair slaytlardaki doğru veri hangisidir?", "opts": ["Ekim 2019'da 172 ülke; ICAN 2024'te 22 ülkeyle görüşülüp 173→175 ülke ve 143+19 frekans", "Ekim 2019'da 11 ülke; ICAN 2024'te yalnızca 5 ülkeyle görüşülüp 49 frekansa inildi", "Türkiye tüm ülkelerle tek bir çok taraflı açık gökyüzü imzalayıp ikili anlaşmaları bıraktı", "ICAN 2024'te Türkiye yalnızca iç hat kabotajını açan 8. ve 9. hak anlaşmaları imzaladı"], "ans": 0, "exp": "Hafta 11 s.36, 43: Ekim 2019: 172 ülke; ICAN 2024: 22 ülkeyle görüşme, anlaşma ağı 173 → 175 ülkeye çıktı, 143 yeni yolcu + 19 yeni kargo frekansı."}, {"id": 43, "w": "Hafta 11", "tag": "Tuzak!", "quiz": false, "trap": true, "q": "'Bir ülkeye 3. ve 4. hak tanındıysa havayolu istediği şehre istediği kadar uçabilir' ifadesi neden YANLIŞTIR?", "opts": ["Hak yalnızca çerçevedir; nokta, haftalık frekans ve kapasite ikili anlaşmada sınırlanır", "3. ve 4. haklar yalnızca teknik iniş izni verir, ticari yolcu taşınmasına kapalıdır", "İstediği kadar uçabilmek için her sefer öncesinde ICAO Konseyi'nden özel izin alınır", "3. ve 4. haklar yalnız kargo içindir, yolcu taşımacılığı ancak 7. hakla mümkündür"], "ans": 0, "exp": "Hafta 11 s.35, 42 ('En Çok Yapılan Hatalar'): Hak soyut çerçevedir; hangi şehirlere (nokta), haftada kaç sefer (frekans) ve ne kadar kapasiteyle uçulacağı ikili anlaşma masasında belirlenir."}, {"id": 44, "w": "Hafta 12", "tag": "RPK / ASK / LF", "quiz": true, "trap": true, "q": "Havacılıkta RPK, ASK ve Doluluk Oranı (LF / PLF) göstergelerinin doğru tanım ve formülü hangisidir?", "opts": ["RPK ücretli yolcu×km (talep), ASK koltuk×km (arz); Doluluk = RPK ÷ ASK (2025: %83,6)", "RPK koltuk×km (arz), ASK ücretli yolcu×km (talep); Doluluk = ASK ÷ RPK (2025: %83,6)", "RPK toplam bilet geliri, ASK yakıt gideri; Doluluk = Gelir ÷ Gider (2025: %83,6)", "RPK uçak sayısı, ASK havalimanı sayısı; Doluluk = Yolcu ÷ Uçak (2025: %83,6)"], "ans": 0, "exp": "Hafta 12 s.7–8 & Kahoot S.2: RPK = Revenue Passenger Kilometers (talep, 2025 +%5,3), ASK = Available Seat Kilometers (arz/kapasite, +%5,2), Doluluk (LF/PLF) = RPK ÷ ASK (%83,6 tam yıl rekoru)."}, {"id": 45, "w": "Hafta 12", "tag": "Dünya Talep", "quiz": true, "trap": false, "q": "IATA verilerine göre 2025 yılında küresel yolcu talebi (RPK) artışı ile bölgeler arası büyüme görünümü nasıldır?", "opts": ["Küresel RPK +%5,3 arttı; uluslararasıda Asya-Pasifik (+%10,9) en hızlı, Kuzey Amerika (+%2,1) en yavaş", "Küresel RPK +%10,4 arttı; Kuzey Amerika (+%10,9) en hızlı, Asya-Pasifik (+%2,1) en yavaş", "Küresel RPK +%2,1 arttı; iç hatlar uluslararası talepten çok daha hızlı büyüdü", "Küresel RPK +%7,1 düştü; tüm bölgelerde doluluk oranı %70'in altına geriledi"], "ans": 0, "exp": "Hafta 12 s.7, 9 & Kahoot S.1: 2025 RPK +%5,3 (2024'te %10,4'tü, yavaşladı ama rekor), uluslararası +%7,1, iç hat +%2,4. Asya-Pasifik +%10,9 en yüksek, Kuzey Amerika +%2,1 en yavaş, Brezilya iç hat +%11,1."}, {"id": 46, "w": "Hafta 12", "tag": "IATA Kâr & Şok", "quiz": true, "trap": true, "q": "IATA'nın Haziran 2026 tahmininde küresel havayolu net kârı neden $41 milyardan $23 milyara (marj %2,0) indirildi?", "opts": ["Yolcu talebi rekor (≈5,1 mlr) sürse de yakıt ($351 mlr, %31,4), gider artışı (+%13) ve Orta Doğu aksaklıkları yüzünden", "Küresel yolcu talebi yarı yarıya çöktüğü ve uçak doluluk oranları %50'nin altına indiği için", "Airbus ve Boeing aşırı fazla uçak teslim edip piyasada büyük koltuk fazlası yarattığı için", "Tüm uluslararası hatlarda kabotaj serbest bırakılıp bilet fiyatları sıfıra yaklaştığı için"], "ans": 0, "exp": "Hafta 12 s.13–16 & Kahoot S.3: Sorun talepte değil MALİYETTE! 2025 net kâr $45 mlr (%4,2, $9,10/yolcu) → 2026 eski tahmin $41 mlr → Haziran 2026 yeni tahmin $23 mlr (%2,0, $4,50/yolcu). Gider +%13 ($1,117 trilyon), yakıt $351 mlr (%31,4)."}, {"id": 47, "w": "Hafta 12", "tag": "Veri Okuma Tuzak", "quiz": true, "trap": true, "q": "IATA 2026 için ≈5,1 milyar yolcu öngörürken ACI World'ün 2025 için ≈9,8 milyar yolcu açıklaması neden çelişki DEĞİLDİR?", "opts": ["IATA havayolu bazında, ACI ise havalimanı bazında (iniş+biniş/aktarma) sayım yapar", "IATA yalnız iç hat yolcularını, ACI ise yalnız uluslararası aktarma yolcularını sayar", "IATA yalnızca Avrupa havayollarını, ACI ise yalnızca ABD havalimanlarını raporlar", "ACI verileri kargo tonajını yolcu sayısına ekleyip toplamı iki katına çıkarır"], "ans": 0, "exp": "Hafta 12 s.5, 46 ('Veriyi Yanlış Okumanın 5 Yolu'): Bir yolcu kalkış ve inişte iki havalimanından geçtiği için ACI (havalimanı bazlı ~9,8 mlr) IATA'nın (havayolu bazlı ~5,1 mlr) yaklaşık iki katıdır!"}, {"id": 48, "w": "Hafta 12", "tag": "Havalimanları", "quiz": true, "trap": false, "q": "ACI World 2025 verilerine göre toplam yolcuda 1., uluslararası yolcuda 1. ve İstanbul Havalimanı'nın (IST) sırası hangisidir?", "opts": ["Toplamda 1. Atlanta (106,3 mn), uluslararasıda 1. Dubai (95,2 mn); İstanbul toplamda 8. (84,4 mn), uluslararasıda 6.", "Toplamda 1. Dubai (106,3 mn), uluslararasıda 1. Atlanta (95,2 mn); İstanbul toplamda 5. (91,7 mn)", "Toplamda 1. Tokyo Haneda (106,3 mn), uluslararasıda 1. Londra Heathrow; İstanbul toplamda 10. (82,4 mn)", "Toplamda 1. İstanbul (106,3 mn), uluslararasıda 1. Dubai (95,2 mn); Atlanta toplamda 8. (84,4 mn)"], "ans": 0, "exp": "Hafta 12 s.19–20 & Kahoot S.4–5: Toplam 1. Atlanta (106,3 mn, ağırlık iç hat), 2. Dubai (95,2 mn, uluslararası 1.), 3. Tokyo Haneda (91,7 mn), 7. LHR (84,5 mn), 8. İstanbul (84,4 mn; uluslararası 6.). İlk 10 toplamın yalnız %9'u!"}, {"id": 49, "w": "Hafta 12", "tag": "Türkiye Verisi", "quiz": true, "trap": true, "q": "DHMİ verilerine göre Türkiye'nin 2025 tam yıl yolcu rekoru ile Ocak–Ekim 2026 (10 aylık) yolcu sayısı kaçtır ve neden doğrudan kıyaslanmaz?", "opts": ["2025 tam yıl 247,1 milyon; Oca–Eki 2026 ise 216,8 milyon (10 aylık ile 12 aylık kıyaslanmaz)", "2025 tam yıl 132 milyon; Oca–Eki 2026 ise 247,1 milyon (yolcu sayısı yarıya düşmüştür)", "2025 tam yıl 216,8 milyon; Oca–Eki 2026 ise 84,5 milyon (yalnız iç hatları kapsadığı için)", "2025 tam yıl 84,5 milyon; Oca–Eki 2026 ise 48 milyon (ikisi de aynı 12 aylık dönemdir)"], "ans": 0, "exp": "Hafta 12 s.24, 46–47 & Kahoot S.6,7,10: 2025 Cumhuriyet rekoru = 247,1 mn yolcu (2.507.399 uçak trafiği; IST 84,5 + SAW ~48 = 132 mn). Oca–Eki 2026 = 216,8 mn (10 aylık!). Doğru karşılaştırma: Aynı dönemin iki yılı, aynı kaynak!"}, {"id": 50, "w": "Hafta 12", "tag": "THY 2026", "quiz": true, "trap": false, "q": "THY'nin Ocak–Ekim 2026 trafik sonuçlarına göre filo büyüklüğü ile en hızlı büyüyen ve küçülen bölgeleri hangisidir?", "opts": ["571 uçak (358 nokta, 81,5 mn yolcu); Uzak Doğu +%18,5 ile en hızlı, Orta Doğu −%15,4 ile küçüldü", "846 uçak (175 nokta, 247,1 mn yolcu); Orta Doğu +%18,5 ile en hızlı, Uzak Doğu −%15,4 ile küçüldü", "504 uçak (355 nokta, 132 mn yolcu); Amerika +%18,5 ile en hızlı, Avrupa −%15,4 ile küçüldü", "600 uçak (358 nokta, 48 mn yolcu); İç hatlar +%18,5 ile en hızlı, Afrika −%15,4 ile küçüldü"], "ans": 0, "exp": "Hafta 12 s.30–31 & Kahoot S.8: THY Ekim 2026 sonu = 571 uçak (geçen yıl 504), 358 nokta, 81,5 mn yolcu, 1,96 mn ton kargo. Bölgeler: Uzak Doğu +%18,5 (doluluk %88,6), Orta Doğu −%15,4! Dikkat: 571 THY tek şirket, sektör geneli ~800–846 uçak."}, {"id": 51, "w": "Hafta 12", "tag": "SHGM Emniyet", "quiz": true, "trap": true, "q": "SHGM 2025 Emniyet Olayları Yıllık Bülteni verileri ve olay raporu artışının (+%51) doğru yorumu hangisidir?", "opts": ["8.023 olay raporu, en sık 4.012 kuş çarpması (BIRD); rapor artışı mutlaka emniyetsizlik değil raporlama kültürü olabilir", "5.306 olay raporu, en sık pistten çıkma; rapor artışı Türkiye'de uçuşların güvensizleştiğini kesin kanıtlar", "1.928.411 olay raporu, en sık motor yangını; tüm olaylar 2920 sayılı Kanun dışında kaydedilmiştir", "4.012 olay raporu, en sık bagaj kaybı; rapor artışı yalnızca yeni havalimanı açılışından kaynaklanır"], "ans": 0, "exp": "Hafta 12 s.34, 47 & Kahoot S.9: 2025'te 1.928.411 uçak hareketi, 8.023 olay raporu (2024: 5.306, +%51), 41,60 rapor / 10 bin hareket, en sık kategori 4.012 kuş çarpması (BIRD). Rapor artışı ≠ emniyetsizlik (EYS raporlama kültürü!)."}, {"id": 52, "w": "Hafta 12", "tag": "Uçak Arzı", "quiz": false, "trap": false, "q": "Küresel uçak ve motor arzı darboğazına ilişkin slaytlardaki güncel görünüm hangisidir?", "opts": ["Airbus 2025'te 793 teslimat, 9.000+ sipariş stoku, 5.000+ depoda uçak; normalleşme 2031–34 öncesi olası değil", "Airbus 2025'te 1.500 teslimatla tüm sipariş stokunu eritip 2026 sonunda arz fazlasına geçti", "Tedarik zinciri tamamen çözüldü; IATA 2027'de uçak fiyatlarının yarıya ineceğini açıkladı", "Depoda bekleyen uçak kalmadığı için küresel doluluk oranı %70'in altına geriledi"], "ans": 0, "exp": "Hafta 12 s.40: Airbus 2025 teslimat 793 (2019 zirvesi 863), 9.000+ sipariş stoku, 5.000+ depodaki uçak, IATA'ya göre normalleşme 2031–34'ten önce olası değil. Q1 2026'da Boeing, Airbus'tan fazla teslim etti."}, {"id": 53, "w": "Hafta 12", "tag": "SAF & CORSIA", "quiz": false, "trap": true, "q": "Sürdürülebilir Havacılık Yakıtı (SAF) ve CORSIA hakkında aşağıdaki bilgilerden hangisi DOĞRUDUR?", "opts": ["2026 SAF üretimi 2,4 mn ton (%0,8 yakıt payı), gelenekselin 2–5 katı fiyat; CORSIA ICAO'nun çerçevesidir", "2026 SAF üretimi küresel havacılık yakıtının %31,4'ünü karşılar ve geleneksel yakıttan daha ucuzdur", "IATA devletlerin zorunlu SAF karışım kotaları koymasını savunurken CORSIA AB'nin yerel vergisidir", "2026 SAF maliyeti sıfıra inmiş olup 2028'de tüm dünya uçuşları %100 SAF'a geçecektir"], "ans": 0, "exp": "Hafta 12 s.41: SAF 2026 üretimi 2,4 mn t (2025: 1,9 mn t), yakıt kullanımındaki pay yalnızca %0,8, havayollarına maliyet $4,3 mlr, fiyat gelenekselin 2–5 katı. IATA zorunlu karışım yerine üretim teşviki savunur; CORSIA ICAO'nun küresel çerçevesidir."}, {"id": 54, "w": "Hafta 12", "tag": "THY Hedefleri", "quiz": false, "trap": false, "q": "THY'nin uzun vadeli filo büyüme hedefleri (2028, 2031, 2033, 2036) hangi seçenekte doğru sıralanmıştır?", "opts": ["2028: 600 uçak · 2031: 700 uçak · 2033: 800 uçak · 2036: 1000 uçak (dünyada 3.–4. sıra)", "2028: 500 uçak · 2031: 571 uçak · 2033: 650 uçak · 2036: 800 uçak (dünyada 8. sıra)", "2028: 700 uçak · 2031: 800 uçak · 2033: 900 uçak · 2036: 1200 uçak (dünyada 1. sıra)", "2028: 600 uçak · 2031: 800 uçak · 2033: 1000 uçak · 2036: 1500 uçak (dünyada 2. sıra)"], "ans": 0, "exp": "Hafta 12 s.43: THY hedefleri: 2028→600, 2031→700, 2033→800, 2036→1000 uçak! Sözleşmeler: 150 adet 737 MAX (100 kesin + 50 opsiyon) ve 75 adet 787 (50 kesin + 25 opsiyon)."}, {"id": 55, "w": "Hafta 12", "tag": "Veri Tuzakları", "quiz": true, "trap": true, "q": "Havacılık verilerini karşılaştırırken yapılan değerlendirmelerden hangisi bilimsel olarak DOĞRU bir kıyaslamadır?", "opts": ["Aynı dönemin iki farklı yılını aynı kaynak ve aynı kapsamla karşılaştırmak", "10 aylık Ocak–Ekim toplamını önceki yılın 12 aylık toplamıyla kıyaslamak", "IATA'nın 2026 kâr tahminini gerçekleşmiş kesin bilanço rakamı gibi sunmak", "Tek bir Ekim ayı iç hat düşüşüne bakıp yıllık iç hat pazarının çöktüğünü yazmak"], "ans": 0, "exp": "Hafta 12 s.5, 46 & Kahoot S.10: Doğru kıyas = aynı kaynak, aynı kapsam, aynı dönem! 10 ay ≠ 12 ay, tahmin ≠ gerçekleşen, tek ay ≠ yıllık eğilim, THY ≠ tüm sektör."}];
+let activeList = [];
+let answers = {};
+let wrongSet = new Set();
+let sec = 0;
+let timerInt = null;
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function showTab(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function fmtTime(s) {
+  const m = String(Math.floor(s / 60)).padStart(2, '0');
+  const r = String(s % 60).padStart(2, '0');
+  return m + ':' + r;
+}
+
+function startTimer() {
+  if (timerInt) clearInterval(timerInt);
+  sec = 0;
+  document.getElementById('timer').textContent = '00:00';
+  timerInt = setInterval(() => {
+    sec++;
+    document.getElementById('timer').textContent = fmtTime(sec);
+  }, 1000);
+}
+
+function startQuiz(mode) {
+  let pool = [];
+  let label = '';
+  if (mode === 'all') { pool = ALL_Q; label = 'Tam Final (55 Soru)'; }
+  else if (mode === 'hoca') { pool = ALL_Q.filter(q => q.quiz); label = "Hocanın Quiz & Kahoot'ları (" + ALL_Q.filter(q => q.quiz).length + " Soru)"; }
+  else if (mode === 'trap') { pool = ALL_Q.filter(q => q.trap); label = 'Tuzak & Kronoloji Kampı (' + ALL_Q.filter(q => q.trap).length + ' Soru)'; }
+  else if (mode === 'wrong') {
+    pool = ALL_Q.filter(q => wrongSet.has(q.id));
+    if (!pool.length) { alert('Şu an bekleyen yanlışın yok — harikasın!'); return; }
+    label = 'Yanlışları Tekrar Çöz (' + pool.length + ' Soru)';
+  } else {
+    pool = ALL_Q.filter(q => q.w === mode);
+    label = mode + ' (' + pool.length + ' Soru)';
+  }
+
+  activeList = shuffle(pool).map(q => {
+    const indexed = q.opts.map((text, idx) => ({ text, isCorrect: idx === q.ans }));
+    return { ...q, shuffledOpts: shuffle(indexed) };
+  });
+  answers = {};
+  document.getElementById('modeLabel').textContent = label;
+  document.getElementById('reportBox').classList.remove('show');
+  startTimer();
+  renderQuiz();
+  updateStats();
+}
+
+function renderQuiz() {
+  const box = document.getElementById('quizContainer');
+  const letters = ['A', 'B', 'C', 'D'];
+  box.innerHTML = activeList.map((q, qi) => `
+    <div class="q-card" id="qcard-${qi}">
+      <div class="q-meta">
+        <span class="q-num">Soru ${qi + 1} / ${activeList.length}</span>
+        <span class="q-tag">${q.w} · ${q.tag}</span>
+        ${q.quiz ? '<span class="q-tag hoca">Hocanın Quiz/Kahoot</span>' : ''}
+        ${q.trap ? '<span class="q-tag tuzak">Sınav Tuzağı</span>' : ''}
+      </div>
+      <div class="q-text">${q.q}</div>
+      <div class="opt-list">
+        ${q.shuffledOpts.map((o, oi) => `
+          <button class="opt" id="opt-${qi}-${oi}" onclick="pick(${qi}, ${oi})">
+            <span class="opt-letter">${letters[oi]}</span>
+            <span>${o.text}</span>
+          </button>
+        `).join('')}
+      </div>
+      <div class="exp" id="exp-${qi}">${q.exp}</div>
+    </div>
+  `).join('');
+}
+
+function pick(qi, oi) {
+  if (answers[qi] !== undefined) return;
+  const q = activeList[qi];
+  const chosen = q.shuffledOpts[oi];
+  answers[qi] = chosen.isCorrect;
+
+  q.shuffledOpts.forEach((o, idx) => {
+    const btn = document.getElementById(`opt-${qi}-${idx}`);
+    btn.disabled = true;
+    if (o.isCorrect) btn.classList.add('correct');
+    else if (idx === oi) btn.classList.add('wrong');
+  });
+
+  if (chosen.isCorrect) wrongSet.delete(q.id);
+  else wrongSet.add(q.id);
+
+  document.getElementById(`exp-${qi}`).classList.add('show');
+  updateStats();
+  if (Object.keys(answers).length === activeList.length) showReport();
+}
+
+function updateStats() {
+  const vals = Object.values(answers);
+  const ok = vals.filter(Boolean).length;
+  const bad = vals.length - ok;
+  document.getElementById('okCnt').textContent = ok;
+  document.getElementById('badCnt').textContent = bad;
+  document.getElementById('progCnt').textContent = vals.length + '/' + activeList.length;
+  document.getElementById('wrongBtn').textContent = 'Yanlışları Tekrar Çöz (' + wrongSet.size + ')';
+}
+
+function showReport() {
+  if (timerInt) clearInterval(timerInt);
+  const total = activeList.length;
+  const ok = Object.values(answers).filter(Boolean).length;
+  const pct = Math.round((ok / total) * 100);
+  const estAvg = (17.0 + 0.65 * pct).toFixed(1);
+  const byWeek = {};
+  activeList.forEach((q, qi) => {
+    if (!byWeek[q.w]) byWeek[q.w] = { ok: 0, tot: 0 };
+    byWeek[q.w].tot++;
+    if (answers[qi]) byWeek[q.w].ok++;
+  });
+  const rep = document.getElementById('reportBox');
+  rep.innerHTML = `
+    <div style="font-size:16px;font-weight:800;color:#fff;">
+      Tur Bitti: ${ok} / ${total} (%${pct}) · Süre: ${fmtTime(sec)}
+    </div>
+    <div style="font-size:13px;color:#bfdbfe;margin-top:4px;">
+      Mevcut 17.0 puan + final (%65) ile tahmini KHM107 ortalaman: <b>${estAvg}</b>
+      ${wrongSet.size ? ' · <b>' + wrongSet.size + ' yanlışın var</b>, yukarıdaki "Yanlışları Tekrar Çöz" ile sıfırla!' : ' · <b>%100 KUSURSUZ!</b>'}
+    </div>
+    <div class="report-grid">
+      ${Object.entries(byWeek).map(([w, st]) => `
+        <div class="rep-box"><b>${w}</b><br>${st.ok} / ${st.tot} (%${Math.round(st.ok*100/st.tot)})</div>
+      `).join('')}
+    </div>
+  `;
+  rep.classList.add('show');
+  rep.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+startQuiz('all');
+</script>
+</body>
+</html>
